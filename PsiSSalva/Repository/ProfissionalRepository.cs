@@ -39,7 +39,6 @@ namespace PsiSSalva.Repository
             if (casal == true)
                 query = query.Where(p => p.TerapiaCasal);
 
-            // Ordena pelos mais baratos primeiro (foco em acessibilidade)
             return await query.OrderBy(p => p.ValorSessao).ToListAsync();
         }
 

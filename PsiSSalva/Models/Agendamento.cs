@@ -22,15 +22,12 @@ namespace PsiSSalva.Models
         [Required]
         public DateTime DataHora { get; set; }
 
-        // "Online" ou "Presencial"
         [Required, MaxLength(20)]
         public string Modalidade { get; set; } = "Online";
 
-        // "Individual" ou "Casal"
         [Required, MaxLength(20)]
         public string TipoSessao { get; set; } = "Individual";
 
-        // "Pendente", "Confirmado", "Cancelado"
         [Required, MaxLength(20)]
         public string Status { get; set; } = "Pendente";
 

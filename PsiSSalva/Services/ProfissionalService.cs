@@ -17,7 +17,6 @@ namespace PsiSSalva.Services
         {
             var lista = await _profRepo.BuscarComFiltrosAsync(termo, valorMax, categoria, online, presencial, casal);
 
-            // Retorna projeção limpa sem expor SenhaHash do usuário
             return lista.Select(p => new
             {
                 p.Id,

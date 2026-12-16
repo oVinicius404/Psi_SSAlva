@@ -25,7 +25,6 @@ namespace PsiSSalva.Services
             if (await _usuarioRepo.ObterPorEmailAsync(dto.Email) != null)
                 return (false, "E-mail já cadastrado.");
 
-            // Impede que alguém crie Admin via endpoint público
             var rolePermitida = dto.Role == "Profissional" ? "Profissional" : "Cliente";
 
             var usuario = new Usuario

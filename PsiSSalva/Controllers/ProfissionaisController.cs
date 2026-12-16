@@ -17,7 +17,6 @@ namespace PsiSSalva.Controllers
             _profService = profService;
         }
 
-        // Aberto para qualquer visitante pesquisar no mapa e filtrar valores
         [HttpGet]
         public async Task<IActionResult> Buscar(
             [FromQuery] string? termo,

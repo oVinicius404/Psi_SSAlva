@@ -18,9 +18,8 @@ namespace PsiSSalva.Models
         public string SenhaHash { get; set; } = string.Empty;
 
         [MaxLength(20)]
-        public string Telefone { get; set; } = string.Empty; // WhatsApp para contato direto
+        public string Telefone { get; set; } = string.Empty; 
 
-        // Perfis: "Cliente", "Profissional", "Admin"
         [Required, MaxLength(20)]
         public string Role { get; set; } = "Cliente";
 

@@ -1,0 +1,645 @@
+const API_URL = '/api';
+const MAPTILER_KEY = 'YVA7EMUH9hDcdEpYT5qh';
+
+// Coordenadas dos bairros de Salvador - BA para o mapa interativo
+const BAIRROS_SALVADOR = {
+    'Itapuã': [-12.9482, -38.3614],
+    'Pituba': [-12.9998, -38.4572],
+    'Barra': [-13.0086, -38.5295],
+    'Rio Vermelho': [-13.0124, -38.4910],
+    'Cabula': [-12.9560, -38.4590],
+    'Liberdade': [-12.9456, -38.4975],
+    'Caminho das Árvores': [-12.9815, -38.4555]
+};
+
+let todosProfissionais = [];
+let usuarioAtual = null;
+let mapaSalvador = null;
+let camadaMarcadores = null;
+
+// ==================== INICIALIZAÇÃO ====================
+document.addEventListener('DOMContentLoaded', () => {
+    configurarTemaInicial();
+    carregarProfissionais();
+
+    const token = localStorage.getItem('nossa_token');
+    if (token) {
+        usuarioAtual = decodificarJwt(token);
+        if (usuarioAtual) entrarNoDashboard();
+    }
+});
+
+// ==================== TEMA CLARO / ESCURO ====================
+function configurarTemaInicial() {
+    const salvo = localStorage.getItem('nossa_theme') || 'light';
+    aplicarTema(salvo);
+
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        const atual = document.documentElement.getAttribute('data-theme');
+        aplicarTema(atual === 'light' ? 'dark' : 'light');
+    });
+}
+
+function aplicarTema(tema) {
+    document.documentElement.setAttribute('data-theme', tema);
+    localStorage.setItem('nossa_theme', tema);
+    document.getElementById('themeIcon').textContent = tema === 'light' ? '🌙' : '☀️';
+    document.getElementById('themeLabel').textContent = tema === 'light' ? 'Modo Escuro' : 'Modo Claro';
+}
+
+// ==================== NAVEGAÇÃO ENTRE TELAS ====================
+function irParaInicio() {
+    document.getElementById('viewLanding').classList.remove('hidden');
+    document.getElementById('viewAuth').classList.add('hidden');
+    document.getElementById('viewApp').classList.add('hidden');
+    document.getElementById('landingNav').classList.remove('hidden');
+    document.getElementById('btnHamburger').classList.add('hidden');
+}
+
+function abrirAuth(aba = 'login', rolePreSelecionada = null) {
+    document.getElementById('viewLanding').classList.add('hidden');
+    document.getElementById('viewApp').classList.add('hidden');
+    document.getElementById('viewAuth').classList.remove('hidden');
+    alternarAbaAuth(aba);
+
+    if (rolePreSelecionada) {
+        const radio = document.querySelector(`input[name="cadRole"][value="${rolePreSelecionada}"]`);
+        if (radio) radio.checked = true;
+    }
+}
+
+function alternarAbaAuth(aba) {
+    const isLogin = aba === 'login';
+    document.getElementById('tabLogin').classList.toggle('active', isLogin);
+    document.getElementById('tabCadastro').classList.toggle('active', !isLogin);
+    document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
+    document.getElementById('formCadastro').classList.toggle('hidden', isLogin);
+}
+
+function preencherDemo(email, senha) {
+    document.getElementById('loginEmail').value = email;
+    document.getElementById('loginSenha').value = senha;
+}
+
+async function loginRapidoAdmin() {
+    abrirAuth('login');
+    preencherDemo('admin@nossaterapia.com', '123456');
+}
+
+// ==================== AUTENTICAÇÃO (API) ====================
+async function realizarLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const senha = document.getElementById('loginSenha').value;
+
+    try {
+        const resp = await fetch(`${API_URL}/Auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, senha })
+        });
+        const data = await resp.json();
+
+        if (!resp.ok) {
+            mostrarToast(data.erro || 'E-mail ou senha inválidos.');
+            return;
+        }
+
+        localStorage.setItem('nossa_token', data.token);
+        usuarioAtual = decodificarJwt(data.token);
+        mostrarToast(`Bem-vindo(a), ${usuarioAtual.nome}!`);
+        entrarNoDashboard();
+    } catch {
+        mostrarToast('Erro ao conectar com a API.');
+    }
+}
+
+async function realizarCadastro(e) {
+    e.preventDefault();
+    const payload = {
+        nome: document.getElementById('cadNome').value,
+        email: document.getElementById('cadEmail').value,
+        telefone: document.getElementById('cadTelefone').value,
+        senha: document.getElementById('cadSenha').value,
+        role: document.querySelector('input[name="cadRole"]:checked').value
+    };
+
+    try {
+        const resp = await fetch(`${API_URL}/Auth/registrar`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+
+        if (!resp.ok) {
+            mostrarToast(data.erro || 'Não foi possível cadastrar.');
+            return;
+        }
+
+        // Faz login automático após cadastrar
+        document.getElementById('loginEmail').value = payload.email;
+        document.getElementById('loginSenha').value = payload.senha;
+        await realizarLogin(new Event('submit'));
+    } catch {
+        mostrarToast('Erro ao cadastrar usuário.');
+    }
+}
+
+function sairDoSistema() {
+    localStorage.removeItem('nossa_token');
+    usuarioAtual = null;
+    toggleSidebar(false);
+    document.getElementById('guestActions').classList.remove('hidden');
+    document.getElementById('userBadge').classList.add('hidden');
+    irParaInicio();
+    mostrarToast('Você saiu do sistema.');
+}
+
+function decodificarJwt(token) {
+    try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return {
+            id: payload.nameid || payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'],
+            nome: payload.unique_name || payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'],
+            email: payload.email || payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'],
+            role: payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
+        };
+    } catch {
+        return null;
+    }
+}
+
+// ==================== DASHBOARD & PERMISSÕES POR CARGO ====================
+async function entrarNoDashboard() {
+    document.getElementById('viewLanding').classList.add('hidden');
+    document.getElementById('viewAuth').classList.add('hidden');
+    document.getElementById('landingNav').classList.add('hidden');
+    document.getElementById('guestActions').classList.add('hidden');
+
+    document.getElementById('viewApp').classList.remove('hidden');
+    document.getElementById('btnHamburger').classList.remove('hidden');
+    document.getElementById('userBadge').classList.remove('hidden');
+
+    // Atualiza dados do usuário no Header e na Sidebar
+    document.getElementById('userNameDisplay').textContent = usuarioAtual.nome;
+    document.getElementById('userRolePill').textContent = usuarioAtual.role;
+    document.getElementById('sidebarUserName').textContent = usuarioAtual.nome;
+    document.getElementById('sidebarUserRole').textContent = usuarioAtual.role;
+    document.getElementById('sidebarAvatar').textContent = usuarioAtual.nome.charAt(0).toUpperCase();
+
+    // Visibilidade de abas conforme cargo (Cliente, Profissional, Admin)
+    const isProf = usuarioAtual.role === 'Profissional' || usuarioAtual.role === 'Admin';
+    const isAdmin = usuarioAtual.role === 'Admin';
+
+    document.getElementById('menuMeuAnuncio').classList.toggle('hidden', !isProf);
+    document.getElementById('menuAdmin').classList.toggle('hidden', !isAdmin);
+
+    await carregarProfissionais();
+    inicializarMapaSalvador();
+}
+
+function toggleSidebar(abrir) {
+    const sidebar = document.getElementById('leftSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const estado = typeof abrir === 'boolean' ? abrir : !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', estado);
+    overlay.classList.toggle('hidden', !estado);
+}
+
+function trocarPainel(panelId, btnEl) {
+    document.querySelectorAll('.app-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById(panelId).classList.remove('hidden');
+
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    toggleSidebar(false);
+
+    if (panelId === 'panelAgendamentos') carregarAgendamentos();
+    if (panelId === 'panelAdmin') carregarDadosAdmin();
+}
+
+// ==================== CARREGAMENTO E RENDERIZAÇÃO DE PROFISSIONAIS ====================
+async function carregarProfissionais() {
+    try {
+        const resp = await fetch(`${API_URL}/Profissionais`);
+        todosProfissionais = await resp.json();
+
+        renderizarLandingCards(todosProfissionais);
+        atualizarMetricas(todosProfissionais);
+        aplicarFiltros();
+    } catch (err) {
+        console.error('Erro ao buscar profissionais:', err);
+    }
+}
+
+// Cards da Página Inicial: SEM valores e SEM filtros
+function renderizarLandingCards(lista) {
+    const grid = document.getElementById('landingCardsGrid');
+    grid.innerHTML = lista.slice(0, 6).map(p => {
+        const iniciais = p.nome.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+        return `
+            <article class="landing-pro-card">
+                <div class="pro-card-top">
+                    <div class="initials-box">${iniciais}</div>
+                    <div>
+                        <h3>${p.nome}</h3>
+                        <small class="ad-sub">${p.categoria} • ${p.registroProfissional}</small>
+                    </div>
+                </div>
+                <p class="ad-bio">${p.bio || 'Atendimento psicológico acolhedor e acessível.'}</p>
+                <div class="tags-row">
+                    <span class="tag-pill">${p.especialidade}</span>
+                    ${p.terapiaCasal ? '<span class="tag-pill">Terapia de Casal</span>' : ''}
+                    <span class="tag-pill">${p.cidade || 'Salvador - BA'}</span>
+                </div>
+                <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                    <small class="ad-sub">${p.atendimentoOnline ? '💻 Online' : ''} ${p.atendimentoPresencial ? '📍 Presencial' : ''}</small>
+                    <button class="btn btn-primary" onclick="abrirAuth('login')">Ver detalhes</button>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+function atualizarMetricas(lista) {
+    document.getElementById('statTotalAnuncios').textContent = lista.length;
+    if (lista.length > 0) {
+        const menor = Math.min(...lista.map(p => p.valorSessao));
+        document.getElementById('statMenorValor').textContent = `R$ ${menor}`;
+    }
+}
+
+function atualizarSliderValor() {
+    const val = document.getElementById('filtroValorMax').value;
+    document.getElementById('valorMaxLabel').textContent = `R$ ${val}`;
+    aplicarFiltros();
+}
+
+function aplicarFiltros() {
+    const termo = document.getElementById('filtroTermo').value.toLowerCase();
+    const categoria = document.getElementById('filtroCategoria').value;
+    const modalidade = document.getElementById('filtroModalidade').value;
+    const bairro = document.getElementById('filtroBairro').value.toLowerCase();
+    const valorMax = parseFloat(document.getElementById('filtroValorMax').value);
+    const casal = document.getElementById('filtroCasal').checked;
+
+    const filtrados = todosProfissionais.filter(p => {
+        const matchTermo = !termo ||
+            p.nome.toLowerCase().includes(termo) ||
+            p.especialidade.toLowerCase().includes(termo) ||
+            (p.cidade && p.cidade.toLowerCase().includes(termo)) ||
+            (p.nomeAgenciaOuClinica && p.nomeAgenciaOuClinica.toLowerCase().includes(termo));
+
+        const matchCat = !categoria || p.categoria === categoria;
+        const matchMod = !modalidade ||
+            (modalidade === 'online' && p.atendimentoOnline) ||
+            (modalidade === 'presencial' && p.atendimentoPresencial);
+        const matchBairro = !bairro || (p.cidade && p.cidade.toLowerCase().includes(bairro));
+        const matchValor = p.valorSessao <= valorMax;
+        const matchCasal = !casal || p.terapiaCasal;
+
+        return matchTermo && matchCat && matchMod && matchBairro && matchValor && matchCasal;
+    });
+
+    document.getElementById('contadorResultados').textContent = `${filtrados.length} anúncios encontrados`;
+    renderizarCatalogo(filtrados);
+    atualizarMarcadoresMapa(filtrados);
+}
+
+function renderizarCatalogo(lista) {
+    const grid = document.getElementById('catalogoGrid');
+    if (lista.length === 0) {
+        grid.innerHTML = `<p class="ad-sub">Nenhum consultório ou profissional encontrado com esses filtros.</p>`;
+        return;
+    }
+
+    grid.innerHTML = lista.map(p => `
+        <article class="ad-card">
+            <div class="ad-card-banner">
+                <div>
+                    <span class="badge-type">${p.tipoVinculo === 'Agencia' ? 'Clínica / Agência' : 'Consultório Próprio'}</span>
+                    <div style="font-size:0.78rem; margin-top:6px; opacity:0.9;">${p.categoria} • ${p.registroProfissional}</div>
+                </div>
+                <span class="price-badge">R$ ${p.valorSessao}/sessão</span>
+            </div>
+            <div class="ad-card-body">
+                <h3>${p.nomeAgenciaOuClinica || p.nome}</h3>
+                <div class="ad-sub"><strong>Profissional:</strong> ${p.nome}</div>
+                <div class="ad-sub">📍 ${p.cidade || 'Salvador'} • 📞 ${p.telefone || 'Contato na plataforma'}</div>
+                <p class="ad-bio">${p.bio || ''}</p>
+                <div class="tags-row">
+                    <span class="tag-pill">${p.especialidade}</span>
+                    ${p.atendimentoOnline ? '<span class="tag-pill">Online</span>' : ''}
+                    ${p.atendimentoPresencial ? '<span class="tag-pill">Presencial</span>' : ''}
+                    ${p.terapiaCasal ? '<span class="tag-pill">Terapia de Casal</span>' : ''}
+                </div>
+            </div>
+            <div class="ad-card-footer">
+                <button class="btn btn-primary btn-block" onclick="abrirDetalhesAnuncio(${p.id})">Ver Detalhes e Agendar</button>
+            </div>
+        </article>
+    `).join('');
+}
+
+// ==================== MODAL DE DETALHES + AGENDAMENTO + WHATSAPP ====================
+function abrirDetalhesAnuncio(id) {
+    const p = todosProfissionais.find(item => item.id === id);
+    if (!p) return;
+
+    const telLimpo = (p.telefone || '').replace(/\D/g, '');
+    const linkWhats = `https://wa.me/55${telLimpo}?text=${encodeURIComponent(`Olá ${p.nome}, encontrei seu perfil na noSSA Terapia e gostaria de saber mais sobre as sessões.`)}`;
+
+    document.getElementById('modalConteudo').innerHTML = `
+        <span class="badge-type">${p.categoria} • ${p.registroProfissional}</span>
+        <h2 style="margin:10px 0 4px;">${p.nomeAgenciaOuClinica || p.nome}</h2>
+        <p class="ad-sub"><strong>Terapeuta responsável:</strong> ${p.nome}</p>
+        <p style="font-size:1.3rem; font-weight:800; color:var(--verde-eucalipto); margin:12px 0;">
+            R$ ${p.valorSessao} <small style="font-size:0.85rem; font-weight:500;">por sessão</small>
+        </p>
+        <p style="margin-bottom:14px;">${p.bio || ''}</p>
+
+        <div class="tags-row" style="margin-bottom:16px;">
+            <span class="tag-pill">Especialidade: ${p.especialidade}</span>
+            <span class="tag-pill">Vínculo: ${p.tipoVinculo === 'Agencia' ? 'Clínica/Agência' : 'Consultório Próprio'}</span>
+            ${p.terapiaCasal ? '<span class="tag-pill">💑 Atende Casal</span>' : ''}
+        </div>
+
+        <p class="ad-sub" style="margin-bottom:18px;">
+            <strong>Endereço:</strong> ${p.endereco || 'Atendimento Online'} (${p.cidade || 'Salvador'})<br>
+            <strong>Contato direto:</strong> ${p.telefone || 'Não informado'}
+        </p>
+
+        <hr style="border:none; border-top:1px solid var(--border-color); margin:16px 0;" />
+
+        <h3 style="margin-bottom:10px;">Agendar Sessão</h3>
+        <form onsubmit="confirmarAgendamento(event, ${p.id})">
+            <label>Data e Horário</label>
+            <input type="datetime-local" id="agDataHora" required />
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div>
+                    <label>Modalidade</label>
+                    <select id="agModalidade">
+                        ${p.atendimentoOnline ? '<option value="Online">Online</option>' : ''}
+                        ${p.atendimentoPresencial ? '<option value="Presencial">Presencial (Salvador)</option>' : ''}
+                    </select>
+                </div>
+                <div>
+                    <label>Tipo de Terapia</label>
+                    <select id="agTipo">
+                        <option value="Individual">Individual</option>
+                        ${p.terapiaCasal ? '<option value="Casal">Terapia de Casal</option>' : ''}
+                    </select>
+                </div>
+            </div>
+
+            <label>Observações (opcional)</label>
+            <input type="text" id="agObs" placeholder="Ex: Primeira sessão, preferência de horário..." />
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Confirmar Agendamento</button>
+                <a href="${linkWhats}" target="_blank" class="btn btn-secondary">💬 WhatsApp</a>
+            </div>
+        </form>
+    `;
+
+    document.getElementById('modalDetalhes').classList.remove('hidden');
+}
+
+function fecharModalDetalhes() {
+    document.getElementById('modalDetalhes').classList.add('hidden');
+}
+
+function fecharModalSeFora(e) {
+    if (e.target.id === 'modalDetalhes') fecharModalDetalhes();
+}
+
+async function confirmarAgendamento(e, profissionalId) {
+    e.preventDefault();
+    const token = localStorage.getItem('nossa_token');
+    const payload = {
+        profissionalId,
+        dataHora: document.getElementById('agDataHora').value,
+        modalidade: document.getElementById('agModalidade').value,
+        tipoSessao: document.getElementById('agTipo').value,
+        observacoes: document.getElementById('agObs').value
+    };
+
+    const resp = await fetch(`${API_URL}/Agendamentos`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+    });
+
+    const data = await resp.json();
+    if (!resp.ok) {
+        mostrarToast(data.erro || 'Apenas contas de Cliente ou Admin podem agendar.');
+        return;
+    }
+
+    fecharModalDetalhes();
+    mostrarToast('Agendamento solicitado com sucesso!');
+}
+
+// ==================== PUBLICAR ANÚNCIO (PROFISSIONAL / ADMIN) ====================
+async function salvarAnuncioProfissional(e) {
+    e.preventDefault();
+    const token = localStorage.getItem('nossa_token');
+    const bairro = document.getElementById('profBairro').value;
+    const coords = BAIRROS_SALVADOR[bairro] || [-12.9714, -38.5014];
+
+    const payload = {
+        categoria: document.getElementById('profCategoria').value,
+        registroProfissional: document.getElementById('profRegistro').value,
+        tipoVinculo: document.getElementById('profVinculo').value,
+        nomeAgenciaOuClinica: document.getElementById('profClinica').value,
+        especialidade: document.getElementById('profEspecialidade').value,
+        valorSessao: parseFloat(document.getElementById('profValor').value),
+        atendimentoOnline: document.getElementById('profOnline').checked,
+        atendimentoPresencial: document.getElementById('profPresencial').checked,
+        terapiaCasal: document.getElementById('profCasal').checked,
+        endereco: document.getElementById('profEndereco').value,
+        cidade: `Salvador - ${bairro}`,
+        latitude: coords[0],
+        longitude: coords[1],
+        bio: document.getElementById('profBio').value
+    };
+
+    const resp = await fetch(`${API_URL}/Profissionais/meu-perfil`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+    });
+
+    if (resp.ok) {
+        mostrarToast('Anúncio salvo e publicado no catálogo!');
+        await carregarProfissionais();
+        trocarPainel('panelCatalogo', document.querySelector('[data-panel="panelCatalogo"]'));
+    } else {
+        mostrarToast('Erro ao salvar anúncio.');
+    }
+}
+
+// ==================== MEUS AGENDAMENTOS & PAINEL ADMIN ====================
+async function carregarAgendamentos() {
+    const token = localStorage.getItem('nossa_token');
+    const resp = await fetch(`${API_URL}/Agendamentos/meus`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+    });
+    const lista = await resp.json();
+    const box = document.getElementById('listaAgendamentos');
+
+    if (lista.length === 0) {
+        box.innerHTML = `<p class="ad-sub">Nenhum agendamento registrado até o momento.</p>`;
+        return;
+    }
+
+    box.innerHTML = lista.map(a => `
+        <div class="list-row-card">
+            <div>
+                <strong>${a.profissional}</strong> • <span class="role-pill">${a.status}</span>
+                <div class="ad-sub">Paciente: ${a.cliente} | Data: ${new Date(a.dataHora).toLocaleString('pt-BR')}</div>
+                <div class="ad-sub">${a.modalidade} • ${a.tipoSessao} • R$ ${a.valor}</div>
+            </div>
+            ${usuarioAtual.role !== 'Cliente' ? `
+                <button class="btn btn-primary" onclick="confirmarStatusAgendamento(${a.id})">Confirmar</button>
+            ` : ''}
+        </div>
+    `).join('');
+}
+
+async function confirmarStatusAgendamento(id) {
+    const token = localStorage.getItem('nossa_token');
+    await fetch(`${API_URL}/Agendamentos/${id}/status`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify('Confirmado')
+    });
+    carregarAgendamentos();
+    mostrarToast('Agendamento confirmado!');
+}
+
+async function carregarDadosAdmin() {
+    const token = localStorage.getItem('nossa_token');
+    const resp = await fetch(`${API_URL}/Usuarios`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+    });
+    const usuarios = await resp.json();
+
+    document.getElementById('adminUsuariosList').innerHTML = usuarios.map(u => `
+        <div class="list-row-card">
+            <div>
+                <strong>${u.nome}</strong> <span class="role-pill">${u.role}</span>
+                <div class="ad-sub">${u.email} • ${u.telefone || ''}</div>
+            </div>
+            ${u.role !== 'Admin' ? `<button class="btn btn-danger" onclick="adminDeletarUsuario(${u.id})">Excluir</button>` : ''}
+        </div>
+    `).join('');
+
+    document.getElementById('adminAnunciosList').innerHTML = todosProfissionais.map(p => `
+        <div class="list-row-card">
+            <div>
+                <strong>${p.nomeAgenciaOuClinica || p.nome}</strong>
+                <div class="ad-sub">${p.cidade} • R$ ${p.valorSessao}</div>
+            </div>
+            <button class="btn btn-danger" onclick="adminDeletarAnuncio(${p.id})">Remover</button>
+        </div>
+    `).join('');
+}
+
+async function adminDeletarUsuario(id) {
+    const token = localStorage.getItem('nossa_token');
+    await fetch(`${API_URL}/Usuarios/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+    });
+    mostrarToast('Usuário removido.');
+    carregarDadosAdmin();
+}
+
+async function adminDeletarAnuncio(id) {
+    const token = localStorage.getItem('nossa_token');
+    await fetch(`${API_URL}/Profissionais/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+    });
+    mostrarToast('Anúncio removido.');
+    await carregarProfissionais();
+    carregarDadosAdmin();
+}
+
+// ==================== MAPA INTERATIVO DE SALVADOR (LEAFLET + MAPTILER) ====================
+function inicializarMapaSalvador() {
+    if (mapaSalvador) {
+        setTimeout(() => mapaSalvador.invalidateSize(), 200);
+        return;
+    }
+
+    // Limites geográficos de Salvador - BA (restrito à região da cidade)
+    const limitesSalvador = L.latLngBounds(
+        [-13.0350, -38.5600], // Sudoeste (Barra / Baía de Todos os Santos)
+        [-12.8200, -38.3000]  // Nordeste (Itapuã / Stella Maris)
+    );
+
+    mapaSalvador = L.map('salvadorMap', {
+        center: [-12.9777, -38.4550],
+        zoom: 12,
+        minZoom: 11,
+        maxBounds: limitesSalvador,
+        maxBoundsViscosity: 1.0
+    });
+
+    L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`, {
+        attribution: '&copy; MapTiler &copy; OpenStreetMap'
+    }).addTo(mapaSalvador);
+
+    camadaMarcadores = L.layerGroup().addTo(mapaSalvador);
+    atualizarMarcadoresMapa(todosProfissionais);
+}
+
+function atualizarMarcadoresMapa(lista) {
+    if (!camadaMarcadores) return;
+    camadaMarcadores.clearLayers();
+
+    lista.forEach(p => {
+        if (p.atendimentoPresencial && p.latitude && p.longitude) {
+            const marker = L.marker([p.latitude, p.longitude]);
+            marker.bindPopup(`
+                <strong>${p.nomeAgenciaOuClinica || p.nome}</strong><br>
+                ${p.cidade} • <b>R$ ${p.valorSessao}</b><br>
+                <button onclick="abrirDetalhesAnuncio(${p.id})" style="margin-top:6px; padding:4px 10px; background:#173D3A; color:#F3EDE0; border:none; border-radius:6px; cursor:pointer;">
+                    Ver / Agendar
+                </button>
+            `);
+            camadaMarcadores.addLayer(marker);
+        }
+    });
+}
+
+function mudarTamanhoMapa(tamanho) {
+    const widget = document.getElementById('mapWidget');
+    widget.classList.remove('map-large', 'map-medium', 'map-mini');
+    widget.classList.add(`map-${tamanho}`);
+
+    if (mapaSalvador && tamanho !== 'mini') {
+        setTimeout(() => mapaSalvador.invalidateSize(), 260);
+    }
+}
+
+function mostrarToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 3200);
+}

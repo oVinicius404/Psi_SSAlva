@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>noSSA TERAPIA — Cuidado acessível em Salvador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS para o Mapa Interativo de Salvador -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- HEADER FIXO SUPERIOR -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button id="btnHamburger" class="icon-btn hidden" title="Abrir menu" aria-label="Menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <a href="#" class="brand" onclick="irParaInicio()">
+                <span class="brand-icon">♡</span>
+                <span class="brand-text">NO<span class="brand-ssa">SSA</span> TERAPIA</span>
+            </a>
+        </div>
+
+        <nav id="landingNav" class="topbar-nav">
+            <a href="#sec-profissionais">Profissionais</a>
+            <a href="#sec-como-funciona">Como funciona</a>
+            <a href="#sec-para-profissionais">Para profissionais</a>
+        </nav>
+
+        <div class="topbar-right">
+            <button id="btnThemeToggle" class="theme-btn" title="Alternar tema claro/escuro">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Modo Escuro</span>
+            </button>
+
+            <div id="guestActions" class="auth-buttons">
+                <button class="btn btn-outline" onclick="abrirAuth('login')">Entrar</button>
+                <button class="btn btn-primary" onclick="abrirAuth('cadastro')">Cadastrar</button>
+            </div>
+
+            <div id="userBadge" class="user-badge hidden">
+                <span id="userRolePill" class="role-pill">Cliente</span>
+                <span id="userNameDisplay" class="user-name">Usuário</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PÁGINA DE APRESENTAÇÃO (LANDING PAGE - SEM BUSCA E SEM VALORES)    -->
+    <!-- ===================================================================== -->
+    <main id="viewLanding" class="view-section">
+        <section class="hero">
+            <div class="hero-decor-right"></div>
+            <div class="hero-decor-left"></div>
+            <div class="container hero-content">
+                <span class="pill-tag">✨ Cuidado psicológico acessível em Salvador</span>
+                <h1>Encontre alguém para <span class="highlight-serif">te escutar</span> de verdade</h1>
+                <p class="hero-sub">
+                    Psicólogos e psiquiatras verificados em Salvador e online, com valores sociais,
+                    terapia individual ou de casal perto de você.
+                </p>
+                <div class="hero-cta-group">
+                    <button class="btn btn-primary btn-lg" onclick="abrirAuth('cadastro', 'Cliente')">
+                        Buscar atendimento como Cliente
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="abrirAuth('cadastro', 'Profissional')">
+                        Sou Profissional / Clínica
+                    </button>
+                    <button class="btn btn-ghost btn-lg" onclick="loginRapidoAdmin()">
+                        Acesso Banca (Admin)
+                    </button>
+                </div>
+                <div class="hero-trust">
+                    <span>✓ Profissionais com CRP/CRM</span>
+                    <span>✓ Atendimento Online e Presencial em Salvador</span>
+                    <span>✓ Valores sociais transparentes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vitrine de Profissionais (SEM valores e SEM barra de busca conforme solicitado) -->
+        <section id="sec-profissionais" class="section-marfim">
+            <div class="container">
+                <span class="eyebrow">NOSSA REDE DE ACOLHIMENTO</span>
+                <div class="section-header-row">
+                    <h2>Profissionais cadastrados na plataforma</h2>
+                    <button class="btn btn-outline" onclick="abrirAuth('login')">Entre para ver valores e agendar →</button>
+                </div>
+                <div id="landingCardsGrid" class="landing-grid"></div>
+            </div>
+        </section>
+
+        <!-- Como funciona em 3 passos -->
+        <section id="sec-como-funciona" class="section-salvia">
+            <div class="container text-center">
+                <span class="eyebrow">SIMPLES E SEGURO</span>
+                <h2>Seu cuidado começa em três passos</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-top"><span class="step-icon">🔍</span><span class="step-num">01</span></div>
+                        <h3>Busque do seu jeito</h3>
+                        <p>Após entrar, filtre por bairro de Salvador, valor social, modalidade online ou terapia de casal.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-top"><span class="step-icon">💬</span><span class="step-num">02</span></div>
+                        <h3>Conheça e converse</h3>
+                        <p>Veja o perfil do consultório ou clínica no mapa interativo e tire dúvidas direto pelo WhatsApp.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-top"><span class="step-icon">📅</span><span class="step-num">03</span></div>
+                        <h3>Agende com tranquilidade</h3>
+                        <p>Escolha data, horário e modalidade diretamente na plataforma e acompanhe seu agendamento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner CTA Profissionais -->
+        <section id="sec-para-profissionais" class="section-marfim">
+            <div class="container">
+                <div class="cta-banner">
+                    <div>
+                        <span class="eyebrow-light">PARA PROFISSIONAIS E CLÍNICAS</span>
+                        <h2>Seu trabalho alcançando quem precisa</h2>
+                        <p>Cadastre seu consultório próprio ou agência em Salvador, defina seus valores sociais e receba novos pacientes.</p>
+                    </div>
+                    <button class="btn btn-gold btn-lg" onclick="abrirAuth('cadastro', 'Profissional')">
+                        Cadastrar meu espaço →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container footer-inner">
+                <strong>NO<span class="brand-ssa">SSA</span> TERAPIA</strong>
+                <span>Informação e acolhimento não substituem atendimento de emergência (CVV: 188).</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 2. PÁGINA DE LOGIN E CADASTRO                                         -->
+    <!-- ===================================================================== -->
+    <section id="viewAuth" class="view-section hidden">
+        <div class="auth-wrapper">
+            <div class="auth-card">
+                <button class="back-link" onclick="irParaInicio()">← Voltar à apresentação</button>
+                <div class="auth-tabs">
+                    <button id="tabLogin" class="auth-tab active" onclick="alternarAbaAuth('login')">Entrar</button>
+                    <button id="tabCadastro" class="auth-tab" onclick="alternarAbaAuth('cadastro')">Criar Conta</button>
+                </div>
+
+                <!-- Formulário de Login -->
+                <form id="formLogin" onsubmit="realizarLogin(event)">
+                    <h2>Bem-vindo(a) de volta</h2>
+                    <p class="auth-desc">Acesse sua conta para explorar consultórios, agendar ou gerenciar anúncios.</p>
+
+                    <label>E-mail</label>
+                    <input type="email" id="loginEmail" required placeholder="seu@email.com" />
+
+                    <label>Senha</label>
+                    <input type="password" id="loginSenha" required placeholder="••••••" />
+
+                    <button type="submit" class="btn btn-primary btn-block">Entrar na plataforma</button>
+
+                    <div class="quick-access-box">
+                        <small>Acesso rápido para apresentação:</small>
+                        <div class="quick-btns">
+                            <button type="button" class="btn-chip" onclick="preencherDemo('admin@nossaterapia.com', '123456')">Admin (123456)</button>
+                            <button type="button" class="btn-chip" onclick="preencherDemo('itapua@nossaterapia.com', '123456')">Profissional</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Formulário de Cadastro -->
+                <form id="formCadastro" class="hidden" onsubmit="realizarCadastro(event)">
+                    <h2>Crie sua conta</h2>
+                    <p class="auth-desc">Escolha como deseja utilizar a noSSA Terapia:</p>
+
+                    <div class="role-selector">
+                        <label class="role-option">
+                            <input type="radio" name="cadRole" value="Cliente" checked />
+                            <span>🧑‍💼 Sou Cliente<small>Buscar e agendar terapias</small></span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="cadRole" value="Profissional" />
+                            <span>🩺 Sou Profissional<small>Divulgar consultório/clínica</small></span>
+                        </label>
+                    </div>
+
+                    <label>Nome completo</label>
+                    <input type="text" id="cadNome" required placeholder="Ex: Maria Oliveira" />
+
+                    <label>E-mail</label>
+                    <input type="email" id="cadEmail" required placeholder="maria@email.com" />
+
+                    <label>WhatsApp (com DDD)</label>
+                    <input type="text" id="cadTelefone" required placeholder="71999998888" />
+
+                    <label>Senha</label>
+                    <input type="password" id="cadSenha" required minlength="6" placeholder="Mínimo 6 caracteres" />
+
+                    <button type="submit" class="btn btn-primary btn-block">Cadastrar e Entrar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DASHBOARD PRINCIPAL (CATÁLOGO, FILTROS, MENU LATERAL E MAPA)       -->
+    <!-- ===================================================================== -->
+    <div id="viewApp" class="app-layout hidden">
+
+        <!-- MENU HAMBÚRGUER LATERAL ESQUERDO -->
+        <div id="sidebarOverlay" class="sidebar-overlay hidden" onclick="toggleSidebar(false)"></div>
+        <aside id="leftSidebar" class="sidebar">
+            <div class="sidebar-header">
+                <span class="brand-text">NO<span class="brand-ssa">SSA</span> TERAPIA</span>
+                <button class="icon-btn" onclick="toggleSidebar(false)">✕</button>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="avatar-circle" id="sidebarAvatar">U</div>
+                <div>
+                    <strong id="sidebarUserName">Usuário</strong>
+                    <span id="sidebarUserRole" class="role-pill">Cliente</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-panel="panelCatalogo" onclick="trocarPainel('panelCatalogo', this)">
+                    <span>🗂️</span> Catálogo de Terapias
+                </button>
+                <button class="menu-item" data-panel="panelAgendamentos" onclick="trocarPainel('panelAgendamentos', this)">
+                    <span>📅</span> Meus Agendamentos
+                </button>
+                <button id="menuMeuAnuncio" class="menu-item hidden" data-panel="panelAnuncio" onclick="trocarPainel('panelAnuncio', this)">
+                    <span>🩺</span> Meu Consultório / Anúncio
+                </button>
+                <button id="menuAdmin" class="menu-item hidden" data-panel="panelAdmin" onclick="trocarPainel('panelAdmin', this)">
+                    <span>🛡️</span> Painel Administrador
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-danger btn-block" onclick="sairDoSistema()">🚪 Sair do sistema</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL DO DASHBOARD -->
+        <main class="app-main">
+
+            <!-- PAINEL 1: CATÁLOGO DE ANÚNCIOS + BARRA DE FILTROS -->
+            <section id="panelCatalogo" class="app-panel">
+                <div class="container">
+                    <!-- Cards de métricas rápidas (estilo da foto 4) -->
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-icon">🏥</span>
+                            <div>
+                                <strong id="statTotalAnuncios">0</strong>
+                                <small>Consultórios e profissionais</small>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">💚</span>
+                            <div>
+                                <strong id="statMenorValor">R$ 40</strong>
+                                <small>Menor valor social</small>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">📍</span>
+                            <div>
+                                <strong>Salvador - BA</strong>
+                                <small>Atendimento local e online</small>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">💑</span>
+                            <div>
+                                <strong id="statCasal">Disponível</strong>
+                                <small>Terapia individual e casal</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="catalog-header">
+                        <h1>Catálogo <span class="brand-ssa">noSSA</span> Terapia</h1>
+                        <span id="contadorResultados" class="results-count">0 encontrados</span>
+                    </div>
+
+                    <!-- BARRA DE PESQUISA E FILTROS -->
+                    <div class="filter-box">
+                        <div class="filter-search-row">
+                            <input type="text" id="filtroTermo" placeholder="🔍 Pesquise por terapeuta, especialidade (ansiedade, TCC...) ou bairro de Salvador..." oninput="aplicarFiltros()" />
+                        </div>
+                        <div class="filter-controls-row">
+                            <select id="filtroCategoria" onchange="aplicarFiltros()">
+                                <option value="">Todos os profissionais</option>
+                                <option value="Psicologo">Psicólogo(a)</option>
+                                <option value="Psiquiatra">Psiquiatra</option>
+                            </select>
+
+                            <select id="filtroModalidade" onchange="aplicarFiltros()">
+                                <option value="">Online ou Presencial</option>
+                                <option value="online">Atendimento Online</option>
+                                <option value="presencial">Presencial em Salvador</option>
+                            </select>
+
+                            <select id="filtroBairro" onchange="aplicarFiltros()">
+                                <option value="">Todos os bairros (Salvador)</option>
+                                <option value="Itapuã">Itapuã</option>
+                                <option value="Pituba">Pituba</option>
+                                <option value="Barra">Barra</option>
+                                <option value="Rio Vermelho">Rio Vermelho</option>
+                                <option value="Cabula">Cabula</option>
+                                <option value="Liberdade">Liberdade</option>
+                                <option value="Caminho das Árvores">Caminho das Árvores</option>
+                            </select>
+
+                            <div class="range-group">
+                                <label>Valor Máx: <strong id="valorMaxLabel">R$ 250</strong></label>
+                                <input type="range" id="filtroValorMax" min="30" max="300" step="5" value="250" oninput="atualizarSliderValor()" />
+                            </div>
+
+                            <label class="checkbox-pill">
+                                <input type="checkbox" id="filtroCasal" onchange="aplicarFiltros()" />
+                                <span>Terapia de Casal</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- GRADE DE CARDS DE ANÚNCIOS -->
+                    <div id="catalogoGrid" class="catalog-grid"></div>
+                </div>
+            </section>
+
+            <!-- PAINEL 2: MEUS AGENDAMENTOS -->
+            <section id="panelAgendamentos" class="app-panel hidden">
+                <div class="container">
+                    <div class="catalog-header">
+                        <h1>Meus Agendamentos</h1>
+                        <button class="btn btn-outline" onclick="carregarAgendamentos()">↻ Atualizar</button>
+                    </div>
+                    <div id="listaAgendamentos" class="agendamentos-list"></div>
+                </div>
+            </section>
+
+            <!-- PAINEL 3: CADASTRO / EDIÇÃO DE ANÚNCIO (PROFISSIONAL E ADMIN) -->
+            <section id="panelAnuncio" class="app-panel hidden">
+                <div class="container">
+                    <div class="form-panel-card">
+                        <h2>Divulgar Consultório ou Serviço de Terapia</h2>
+                        <p class="auth-desc">Preencha os dados do seu atendimento. Para aparecer no mapa de Salvador, escolha o bairro abaixo.</p>
+
+                        <form id="formPerfilProfissional" onsubmit="salvarAnuncioProfissional(event)" class="pro-form-grid">
+                            <div>
+                                <label>Categoria Profissional</label>
+                                <select id="profCategoria" required>
+                                    <option value="Psicologo">Psicólogo(a)</option>
+                                    <option value="Psiquiatra">Psiquiatra</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Registro (CRP ou CRM)</label>
+                                <input type="text" id="profRegistro" required placeholder="Ex: CRP 03/12345" />
+                            </div>
+                            <div>
+                                <label>Tipo de Vínculo</label>
+                                <select id="profVinculo" required>
+                                    <option value="ConsultorioProprio">Consultório Próprio</option>
+                                    <option value="Agencia">Clínica / Agência</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Nome do Consultório ou Clínica</label>
+                                <input type="text" id="profClinica" required placeholder="Ex: Espaço Cuidar Pituba" />
+                            </div>
+                            <div>
+                                <label>Especialidades / Abordagem</label>
+                                <input type="text" id="profEspecialidade" required placeholder="Ex: TCC, Ansiedade, Depressão" />
+                            </div>
+                            <div>
+                                <label>Valor da Sessão (R$)</label>
+                                <input type="number" id="profValor" required min="20" step="5" placeholder="Ex: 50" />
+                            </div>
+                            <div>
+                                <label>Bairro em Salvador (para pino no mapa)</label>
+                                <select id="profBairro" required onchange="preencherCoordenadasBairro()">
+                                    <option value="Itapuã">Itapuã</option>
+                                    <option value="Pituba">Pituba</option>
+                                    <option value="Barra">Barra</option>
+                                    <option value="Rio Vermelho">Rio Vermelho</option>
+                                    <option value="Cabula">Cabula</option>
+                                    <option value="Liberdade">Liberdade</option>
+                                    <option value="Caminho das Árvores">Caminho das Árvores</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Endereço Completo</label>
+                                <input type="text" id="profEndereco" required placeholder="Rua, número e ponto de referência" />
+                            </div>
+                            <div class="full-col checkboxes-row">
+                                <label class="checkbox-pill"><input type="checkbox" id="profOnline" checked /> Atendimento Online</label>
+                                <label class="checkbox-pill"><input type="checkbox" id="profPresencial" checked /> Atendimento Presencial</label>
+                                <label class="checkbox-pill"><input type="checkbox" id="profCasal" /> Atende Terapia de Casal</label>
+                            </div>
+                            <div class="full-col">
+                                <label>Apresentação / Bio do Atendimento</label>
+                                <textarea id="profBio" rows="3" required placeholder="Conte sobre sua abordagem e público atendido..."></textarea>
+                            </div>
+                            <div class="full-col">
+                                <button type="submit" class="btn btn-primary btn-lg">Salvar e Publicar no Catálogo</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAINEL 4: ADMINISTRAÇÃO TOTAL (ADMIN) -->
+            <section id="panelAdmin" class="app-panel hidden">
+                <div class="container">
+                    <div class="catalog-header">
+                        <h1>Painel Administrador — Controle Total</h1>
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-panel-card">
+                            <h3>Usuários Cadastrados</h3>
+                            <div id="adminUsuariosList" class="admin-list"></div>
+                        </div>
+                        <div class="form-panel-card">
+                            <h3>Anúncios Ativos no Catálogo</h3>
+                            <div id="adminAnunciosList" class="admin-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===================================================================== -->
+        <!-- MAPA INTERATIVO DE SALVADOR (CANTO INFERIOR ESQUERDO - 3 TAMANHOS)    -->
+        <!-- ===================================================================== -->
+        <div id="mapWidget" class="map-widget map-medium">
+            <div class="map-toolbar">
+                <span class="map-title">📍 Salvador - BA</span>
+                <div class="map-size-controls">
+                    <button type="button" onclick="mudarTamanhoMapa('large')" title="Expandir mapa">⬜</button>
+                    <button type="button" onclick="mudarTamanhoMapa('medium')" title="Tamanho médio">▣</button>
+                    <button type="button" onclick="mudarTamanhoMapa('mini')" title="Minimizar mapa">—</button>
+                </div>
+            </div>
+            <div id="salvadorMap"></div>
+            <button type="button" id="mapMiniTrigger" class="map-mini-btn" onclick="mudarTamanhoMapa('medium')" title="Abrir Mapa de Salvador">
+                🗺️
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE DETALHES DO ANÚNCIO E AGENDAMENTO                            -->
+    <!-- ===================================================================== -->
+    <div id="modalDetalhes" class="modal-backdrop hidden" onclick="fecharModalSeFora(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="fecharModalDetalhes()">✕</button>
+            <div id="modalConteudo"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

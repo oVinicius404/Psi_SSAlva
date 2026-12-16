@@ -14,15 +14,12 @@ namespace PsiSSalva.Models
         [ForeignKey("UsuarioId")]
         public Usuario? Usuario { get; set; }
 
-        // "Psicologo" ou "Psiquiatra"
         [Required, MaxLength(30)]
         public string Categoria { get; set; } = "Psicologo";
 
-        // CRP ou CRM
         [Required, MaxLength(30)]
         public string RegistroProfissional { get; set; } = string.Empty;
 
-        // "ConsultorioProprio" ou "Agencia"
         [Required, MaxLength(30)]
         public string TipoVinculo { get; set; } = "ConsultorioProprio";
 
@@ -30,16 +27,15 @@ namespace PsiSSalva.Models
         public string? NomeAgenciaOuClinica { get; set; }
 
         [Required, MaxLength(100)]
-        public string Especialidade { get; set; } = string.Empty; // Ex: TCC, Psicanálise, Ansiedade
+        public string Especialidade { get; set; } = string.Empty; 
 
         [Column(TypeName = "decimal(10,2)")]
-        public decimal ValorSessao { get; set; } // Destaque para valores sociais/acessíveis
+        public decimal ValorSessao { get; set; } 
 
         public bool AtendimentoOnline { get; set; }
         public bool AtendimentoPresencial { get; set; }
         public bool TerapiaCasal { get; set; }
 
-        // Dados para o Mapa Interativo
         [MaxLength(250)]
         public string? Endereco { get; set; }
         [MaxLength(100)]

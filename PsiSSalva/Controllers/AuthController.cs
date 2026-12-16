@@ -10,7 +10,6 @@ namespace PsiSSalva.Controllers
     {
         private readonly IAuthService _authService;
 
-        // Injeta APENAS o Service, mantendo responsabilidade única
         public AuthController(IAuthService authService)
         {
             _authService = authService;
