@@ -61,7 +61,8 @@ namespace PsiSSalva.Services
                 a.Observacoes,
                 Cliente = a.Cliente?.Nome,
                 Profissional = a.Profissional?.Usuario?.Nome,
-                Valor = a.Profissional?.ValorSessao
+                Valor = a.Profissional?.ValorSessao,
+                TelefoneCliente = a.Cliente?.Telefone
             });
         }
 

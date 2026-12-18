@@ -1,7 +1,6 @@
 const API_URL = '/api';
 const MAPTILER_KEY = 'YVA7EMUH9hDcdEpYT5qh';
 
-// Coordenadas dos bairros de Salvador - BA para o mapa interativo
 const BAIRROS_SALVADOR = {
     'Itapuã': [-12.9482, -38.3614],
     'Pituba': [-12.9998, -38.4572],
@@ -17,7 +16,6 @@ let usuarioAtual = null;
 let mapaSalvador = null;
 let camadaMarcadores = null;
 
-// ==================== INICIALIZAÇÃO ====================
 document.addEventListener('DOMContentLoaded', () => {
     configurarTemaInicial();
     carregarProfissionais();
@@ -29,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// ==================== TEMA CLARO / ESCURO ====================
 function configurarTemaInicial() {
     const salvo = localStorage.getItem('nossa_theme') || 'light';
     aplicarTema(salvo);
@@ -47,16 +44,16 @@ function aplicarTema(tema) {
     document.getElementById('themeLabel').textContent = tema === 'light' ? 'Modo Escuro' : 'Modo Claro';
 }
 
-// ==================== NAVEGAÇÃO ENTRE TELAS ====================
 function irParaInicio() {
     document.getElementById('viewLanding').classList.remove('hidden');
     document.getElementById('viewAuth').classList.add('hidden');
     document.getElementById('viewApp').classList.add('hidden');
     document.getElementById('landingNav').classList.remove('hidden');
     document.getElementById('btnHamburger').classList.add('hidden');
+    toggleSidebar(false);
 }
 
-function abrirAuth(aba = 'login', rolePreSelecionada = null) {
+function abrirAuth(aba = 'login', rolePreSelecionada = '') {
     document.getElementById('viewLanding').classList.add('hidden');
     document.getElementById('viewApp').classList.add('hidden');
     document.getElementById('viewAuth').classList.remove('hidden');
@@ -86,7 +83,6 @@ async function loginRapidoAdmin() {
     preencherDemo('admin@nossaterapia.com', '123456');
 }
 
-// ==================== AUTENTICAÇÃO (API) ====================
 async function realizarLogin(e) {
     e.preventDefault();
     const email = document.getElementById('loginEmail').value;
@@ -137,7 +133,6 @@ async function realizarCadastro(e) {
             return;
         }
 
-        // Faz login automático após cadastrar
         document.getElementById('loginEmail').value = payload.email;
         document.getElementById('loginSenha').value = payload.senha;
         await realizarLogin(new Event('submit'));
@@ -170,7 +165,6 @@ function decodificarJwt(token) {
     }
 }
 
-// ==================== DASHBOARD & PERMISSÕES POR CARGO ====================
 async function entrarNoDashboard() {
     document.getElementById('viewLanding').classList.add('hidden');
     document.getElementById('viewAuth').classList.add('hidden');
@@ -181,18 +175,18 @@ async function entrarNoDashboard() {
     document.getElementById('btnHamburger').classList.remove('hidden');
     document.getElementById('userBadge').classList.remove('hidden');
 
-    // Atualiza dados do usuário no Header e na Sidebar
     document.getElementById('userNameDisplay').textContent = usuarioAtual.nome;
     document.getElementById('userRolePill').textContent = usuarioAtual.role;
     document.getElementById('sidebarUserName').textContent = usuarioAtual.nome;
     document.getElementById('sidebarUserRole').textContent = usuarioAtual.role;
     document.getElementById('sidebarAvatar').textContent = usuarioAtual.nome.charAt(0).toUpperCase();
 
-    // Visibilidade de abas conforme cargo (Cliente, Profissional, Admin)
-    const isProf = usuarioAtual.role === 'Profissional' || usuarioAtual.role === 'Admin';
+    const isProf = usuarioAtual.role === 'Profissional';
     const isAdmin = usuarioAtual.role === 'Admin';
 
-    document.getElementById('menuMeuAnuncio').classList.toggle('hidden', !isProf);
+    document.getElementById('menuMeuAnuncio').classList.toggle('hidden', !(isProf || isAdmin));
+    document.getElementById('menuNotifProf').classList.toggle('hidden', !isProf);
+    document.getElementById('menuNotifAdmin').classList.toggle('hidden', !isAdmin);
     document.getElementById('menuAdmin').classList.toggle('hidden', !isAdmin);
 
     await carregarProfissionais();
@@ -207,20 +201,23 @@ function toggleSidebar(abrir) {
     overlay.classList.toggle('hidden', !estado);
 }
 
-function trocarPainel(panelId, btnEl) {
+function trocarPainel(panelId) {
     document.querySelectorAll('.app-panel').forEach(p => p.classList.add('hidden'));
     document.getElementById(panelId).classList.remove('hidden');
 
-    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(m => {
+        m.classList.toggle('active', m.dataset.panel === panelId);
+    });
 
     toggleSidebar(false);
 
     if (panelId === 'panelAgendamentos') carregarAgendamentos();
+    if (panelId === 'panelAnuncio') preencherFormularioEdicao();
+    if (panelId === 'panelNotifProf') carregarNotificacoesProfissional();
+    if (panelId === 'panelNotifAdmin') carregarNotificacoesAdmin();
     if (panelId === 'panelAdmin') carregarDadosAdmin();
 }
 
-// ==================== CARREGAMENTO E RENDERIZAÇÃO DE PROFISSIONAIS ====================
 async function carregarProfissionais() {
     try {
         const resp = await fetch(`${API_URL}/Profissionais`);
@@ -234,7 +231,6 @@ async function carregarProfissionais() {
     }
 }
 
-// Cards da Página Inicial: SEM valores e SEM filtros
 function renderizarLandingCards(lista) {
     const grid = document.getElementById('landingCardsGrid');
     grid.innerHTML = lista.slice(0, 6).map(p => {
@@ -343,7 +339,6 @@ function renderizarCatalogo(lista) {
     `).join('');
 }
 
-// ==================== MODAL DE DETALHES + AGENDAMENTO + WHATSAPP ====================
 function abrirDetalhesAnuncio(id) {
     const p = todosProfissionais.find(item => item.id === id);
     if (!p) return;
@@ -446,7 +441,28 @@ async function confirmarAgendamento(e, profissionalId) {
     mostrarToast('Agendamento solicitado com sucesso!');
 }
 
-// ==================== PUBLICAR ANÚNCIO (PROFISSIONAL / ADMIN) ====================
+function preencherFormularioEdicao() {
+    const meuAnuncio = todosProfissionais.find(p => p.nome === usuarioAtual.nome);
+    if (!meuAnuncio) return;
+
+    document.getElementById('profCategoria').value = meuAnuncio.categoria || 'Psicologo';
+    document.getElementById('profRegistro').value = meuAnuncio.registroProfissional || '';
+    document.getElementById('profVinculo').value = meuAnuncio.tipoVinculo || 'ConsultorioProprio';
+    document.getElementById('profClinica').value = meuAnuncio.nomeAgenciaOuClinica || '';
+    document.getElementById('profEspecialidade').value = meuAnuncio.especialidade || '';
+    document.getElementById('profValor').value = meuAnuncio.valorSessao || '';
+    document.getElementById('profEndereco').value = meuAnuncio.endereco || '';
+    document.getElementById('profOnline').checked = !!meuAnuncio.atendimentoOnline;
+    document.getElementById('profPresencial').checked = !!meuAnuncio.atendimentoPresencial;
+    document.getElementById('profCasal').checked = !!meuAnuncio.terapiaCasal;
+    document.getElementById('profBio').value = meuAnuncio.bio || '';
+
+    const bairroEncontrado = Object.keys(BAIRROS_SALVADOR).find(b =>
+        meuAnuncio.cidade && meuAnuncio.cidade.includes(b)
+    );
+    if (bairroEncontrado) document.getElementById('profBairro').value = bairroEncontrado;
+}
+
 async function salvarAnuncioProfissional(e) {
     e.preventDefault();
     const token = localStorage.getItem('nossa_token');
@@ -482,13 +498,12 @@ async function salvarAnuncioProfissional(e) {
     if (resp.ok) {
         mostrarToast('Anúncio salvo e publicado no catálogo!');
         await carregarProfissionais();
-        trocarPainel('panelCatalogo', document.querySelector('[data-panel="panelCatalogo"]'));
+        trocarPainel('panelCatalogo');
     } else {
         mostrarToast('Erro ao salvar anúncio.');
     }
 }
 
-// ==================== MEUS AGENDAMENTOS & PAINEL ADMIN ====================
 async function carregarAgendamentos() {
     const token = localStorage.getItem('nossa_token');
     const resp = await fetch(`${API_URL}/Agendamentos/meus`, {
@@ -528,6 +543,69 @@ async function confirmarStatusAgendamento(id) {
     });
     carregarAgendamentos();
     mostrarToast('Agendamento confirmado!');
+}
+
+async function carregarNotificacoesProfissional() {
+    const token = localStorage.getItem('nossa_token');
+    const resp = await fetch(`${API_URL}/Agendamentos/meus`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+    });
+    const lista = await resp.json();
+    const box = document.getElementById('listaNotifProf');
+
+    if (!Array.isArray(lista) || lista.length === 0) {
+        box.innerHTML = `<div class="list-row-card"><p class="ad-sub">Nenhuma notificação de agendamento recebida ainda.</p></div>`;
+        return;
+    }
+
+    box.innerHTML = lista.map(a => `
+        <div class="list-row-card" style="flex-direction:column; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong>🔔 Novo agendamento de ${a.cliente}</strong>
+                <span class="role-pill">${a.status}</span>
+            </div>
+            ${a.telefoneCliente ? `<div class="ad-sub"><strong>WhatsApp do Cliente:</strong> ${a.telefoneCliente}</div>` : ''}
+            <div class="ad-sub">
+                <strong>Data/Hora:</strong> ${new Date(a.dataHora).toLocaleString('pt-BR')} |
+                <strong>Modalidade:</strong> ${a.modalidade} |
+                <strong>Tipo:</strong> ${a.tipoSessao} |
+                <strong>Valor:</strong> R$ ${a.valor}
+            </div>
+            ${a.observacoes ? `<div class="ad-sub"><strong>Obs.:</strong> ${a.observacoes}</div>` : ''}
+            ${a.status !== 'Confirmado' ? `
+                <button class="btn btn-primary" style="margin-top:6px;" onclick="confirmarStatusAgendamento(${a.id}); carregarNotificacoesProfissional();">
+                    Confirmar Agendamento
+                </button>
+            ` : ''}
+        </div>
+    `).join('');
+}
+
+async function carregarNotificacoesAdmin() {
+    await carregarProfissionais();
+    const box = document.getElementById('listaNotifAdmin');
+
+    if (todosProfissionais.length === 0) {
+        box.innerHTML = `<div class="list-row-card"><p class="ad-sub">Nenhum anúncio cadastrado no momento.</p></div>`;
+        return;
+    }
+
+    const recentes = [...todosProfissionais].sort((a, b) => b.id - a.id);
+    box.innerHTML = recentes.map(p => `
+        <div class="list-row-card" style="flex-direction:column; align-items:flex-start;">
+            <strong>📢 Um novo anúncio foi adicionado no site:</strong>
+            <div class="ad-sub">
+                <strong>Consultório/Clínica:</strong> ${p.nomeAgenciaOuClinica || p.nome} |
+                <strong>Profissional:</strong> ${p.nome} (${p.categoria} • ${p.registroProfissional})
+            </div>
+            <div class="ad-sub">
+                <strong>Local:</strong> ${p.cidade || 'Salvador'} |
+                <strong>Especialidade:</strong> ${p.especialidade} |
+                <strong>Valor:</strong> R$ ${p.valorSessao}/sessão |
+                <strong>Contato:</strong> ${p.telefone || 'Não informado'}
+            </div>
+        </div>
+    `).join('');
 }
 
 async function carregarDadosAdmin() {
@@ -579,17 +657,15 @@ async function adminDeletarAnuncio(id) {
     carregarDadosAdmin();
 }
 
-// ==================== MAPA INTERATIVO DE SALVADOR (LEAFLET + MAPTILER) ====================
 function inicializarMapaSalvador() {
     if (mapaSalvador) {
         setTimeout(() => mapaSalvador.invalidateSize(), 200);
         return;
     }
 
-    // Limites geográficos de Salvador - BA (restrito à região da cidade)
     const limitesSalvador = L.latLngBounds(
-        [-13.0350, -38.5600], // Sudoeste (Barra / Baía de Todos os Santos)
-        [-12.8200, -38.3000]  // Nordeste (Itapuã / Stella Maris)
+        [-13.0350, -38.5600],
+        [-12.8200, -38.3000]
     );
 
     mapaSalvador = L.map('salvadorMap', {

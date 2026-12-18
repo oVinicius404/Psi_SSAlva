@@ -4,8 +4,6 @@
     --areia-dourada: #D8B98A;
     --marfim: #F3EDE0;
     --verde-eucalipto: #739D91;
-
-    /* Tokens do Modo Claro (Padrão) */
     --bg-page: var(--marfim);
     --bg-surface: #FFFFFF;
     --bg-soft: #E8F0EC;
@@ -17,7 +15,6 @@
 }
 
 [data-theme="dark"] {
-    /* Tokens do Modo Escuro seguindo a mesma paleta */
     --bg-page: #0F2422;
     --bg-surface: #163330;
     --bg-soft: #1D413D;
@@ -46,11 +43,20 @@ h1, h2, h3, .highlight-serif {
     font-family: 'Fraunces', serif;
 }
 
-.hidden { display: none !important; }
-.container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
-.text-center { text-align: center; }
+.hidden {
+    display: none !important;
+}
 
-/* ==================== HEADER FIXO ==================== */
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.text-center {
+    text-align: center;
+}
+
 .topbar {
     position: fixed;
     top: 0;
@@ -114,7 +120,10 @@ h1, h2, h3, .highlight-serif {
     font-weight: 500;
     font-size: 0.95rem;
 }
-.topbar-nav a:hover { color: var(--verde-eucalipto); }
+
+    .topbar-nav a:hover {
+        color: var(--verde-eucalipto);
+    }
 
 .theme-btn {
     background: var(--bg-surface);
@@ -142,7 +151,6 @@ h1, h2, h3, .highlight-serif {
     place-items: center;
 }
 
-/* ==================== BOTÕES ==================== */
 .btn {
     border: none;
     border-radius: 999px;
@@ -156,21 +164,60 @@ h1, h2, h3, .highlight-serif {
     justify-content: center;
     gap: 8px;
 }
-.btn:hover { transform: translateY(-1px); opacity: 0.94; }
-.btn-lg { padding: 14px 26px; font-size: 1rem; }
-.btn-block { width: 100%; }
 
-.btn-primary { background: var(--verde-floresta); color: var(--marfim); }
-[data-theme="dark"] .btn-primary { background: var(--verde-eucalipto); color: #0F2422; }
+    .btn:hover {
+        transform: translateY(-1px);
+        opacity: 0.94;
+    }
 
-.btn-secondary { background: var(--verde-salvia); color: var(--verde-floresta); }
-.btn-gold { background: var(--areia-dourada); color: var(--verde-floresta); }
-.btn-outline { background: transparent; border: 1.5px solid var(--verde-eucalipto); color: var(--text-main); }
-.btn-ghost { background: rgba(216, 185, 138, 0.25); color: var(--text-main); }
-.btn-danger { background: #B83B3B; color: #FFF; }
+.btn-lg {
+    padding: 14px 26px;
+    font-size: 1rem;
+}
 
-/* ==================== LANDING PAGE ==================== */
-.view-section { padding-top: 72px; }
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background: var(--verde-floresta);
+    color: var(--marfim);
+}
+
+[data-theme="dark"] .btn-primary {
+    background: var(--verde-eucalipto);
+    color: #0F2422;
+}
+
+.btn-secondary {
+    background: var(--verde-salvia);
+    color: var(--verde-floresta);
+}
+
+.btn-gold {
+    background: var(--areia-dourada);
+    color: var(--verde-floresta);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--verde-eucalipto);
+    color: var(--text-main);
+}
+
+.btn-ghost {
+    background: rgba(216, 185, 138, 0.25);
+    color: var(--text-main);
+}
+
+.btn-danger {
+    background: #B83B3B;
+    color: #FFF;
+}
+
+.view-section {
+    padding-top: 72px;
+}
 
 .hero {
     position: relative;
@@ -249,8 +296,15 @@ h1, h2, h3, .highlight-serif {
     color: var(--text-muted);
 }
 
-.section-marfim { padding: 70px 0; background: var(--bg-page); }
-.section-salvia { padding: 70px 0; background: var(--bg-soft); }
+.section-marfim {
+    padding: 70px 0;
+    background: var(--bg-page);
+}
+
+.section-salvia {
+    padding: 70px 0;
+    background: var(--bg-soft);
+}
 
 .eyebrow {
     display: block;
@@ -270,7 +324,6 @@ h1, h2, h3, .highlight-serif {
     margin-bottom: 32px;
 }
 
-/* Cards da Landing Page (Sem valores) */
 .landing-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -288,7 +341,11 @@ h1, h2, h3, .highlight-serif {
     gap: 14px;
 }
 
-.pro-card-top { display: flex; gap: 16px; align-items: center; }
+.pro-card-top {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
 
 .initials-box {
     width: 60px;
@@ -303,7 +360,12 @@ h1, h2, h3, .highlight-serif {
     flex-shrink: 0;
 }
 
-.tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
 .tag-pill {
     background: var(--bg-soft);
     color: var(--text-main);
@@ -327,9 +389,27 @@ h1, h2, h3, .highlight-serif {
     border-radius: 18px;
     padding: 26px;
 }
-.step-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.step-icon { background: var(--bg-soft); padding: 10px; border-radius: 12px; font-size: 1.2rem; }
-.step-num { font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--verde-salvia); font-weight: 700; }
+
+.step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.step-icon {
+    background: var(--bg-soft);
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    color: var(--verde-salvia);
+    font-weight: 700;
+}
 
 .cta-banner {
     background: var(--verde-floresta);
@@ -342,9 +422,23 @@ h1, h2, h3, .highlight-serif {
     align-items: center;
     gap: 24px;
 }
-.eyebrow-light { color: var(--areia-dourada); font-size: 0.78rem; font-weight: 700; letter-spacing: 1.3px; }
-.cta-banner h2 { margin: 8px 0; font-size: 2rem; }
-.cta-banner p { color: var(--verde-salvia); max-width: 540px; }
+
+.eyebrow-light {
+    color: var(--areia-dourada);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.cta-banner h2 {
+    margin: 8px 0;
+    font-size: 2rem;
+}
+
+.cta-banner p {
+    color: var(--verde-salvia);
+    max-width: 540px;
+}
 
 .footer {
     border-top: 1px solid var(--border-color);
@@ -352,9 +446,14 @@ h1, h2, h3, .highlight-serif {
     font-size: 0.88rem;
     color: var(--text-muted);
 }
-.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
-/* ==================== LOGIN & CADASTRO ==================== */
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
 .auth-wrapper {
     min-height: calc(100vh - 72px);
     display: grid;
@@ -399,12 +498,28 @@ h1, h2, h3, .highlight-serif {
     color: var(--text-muted);
     cursor: pointer;
 }
-.auth-tab.active { background: var(--bg-surface); color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-.auth-desc { color: var(--text-muted); font-size: 0.9rem; margin: 6px 0 18px; }
+    .auth-tab.active {
+        background: var(--bg-surface);
+        color: var(--text-main);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
 
-form label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-form input, form select, form textarea {
+.auth-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 6px 0 18px;
+}
+
+form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+form input, form select, form textarea,
+.filter-box input[type="text"], .filter-box select {
     width: 100%;
     padding: 11px 14px;
     border-radius: 10px;
@@ -412,11 +527,32 @@ form input, form select, form textarea {
     background: var(--bg-page);
     color: var(--text-main);
     font-family: inherit;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input, form select, form textarea {
     margin-bottom: 14px;
 }
 
-.role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-.role-option input { display: none; }
+    form input:focus, form select:focus, form textarea:focus,
+    .filter-box input[type="text"]:focus, .filter-box select:focus {
+        border-color: var(--verde-eucalipto);
+        box-shadow: 0 0 0 3px rgba(115, 157, 145, 0.2);
+    }
+
+.role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.role-option input {
+    display: none;
+}
+
 .role-option span {
     display: block;
     border: 1.5px solid var(--border-color);
@@ -426,7 +562,14 @@ form input, form select, form textarea {
     font-weight: 700;
     font-size: 0.88rem;
 }
-.role-option span small { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.76rem; }
+
+    .role-option span small {
+        display: block;
+        font-weight: 400;
+        color: var(--text-muted);
+        font-size: 0.76rem;
+    }
+
 .role-option input:checked + span {
     border-color: var(--verde-floresta);
     background: var(--bg-soft);
@@ -437,7 +580,13 @@ form input, form select, form textarea {
     padding-top: 14px;
     border-top: 1px dashed var(--border-color);
 }
-.quick-btns { display: flex; gap: 8px; margin-top: 8px; }
+
+.quick-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
 .btn-chip {
     background: var(--bg-soft);
     border: 1px solid var(--border-color);
@@ -448,11 +597,21 @@ form input, form select, form textarea {
     cursor: pointer;
 }
 
-/* ==================== DASHBOARD & SIDEBAR HAMBÚRGUER ==================== */
-.app-layout { padding-top: 72px; min-height: 100vh; }
-.app-main { padding: 28px 0 110px; }
+.app-layout {
+    padding-top: 72px;
+    min-height: 100vh;
+}
 
-.user-badge { display: flex; align-items: center; gap: 8px; }
+.app-main {
+    padding: 28px 0 110px;
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .role-pill {
     background: var(--areia-dourada);
     color: var(--verde-floresta);
@@ -483,9 +642,18 @@ form input, form select, form textarea {
     flex-direction: column;
     transition: left 0.25s ease;
 }
-.sidebar.open { left: 0; }
 
-.sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .sidebar.open {
+        left: 0;
+    }
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
 .sidebar-profile {
     display: flex;
     align-items: center;
@@ -495,6 +663,7 @@ form input, form select, form textarea {
     border-radius: 14px;
     margin-bottom: 20px;
 }
+
 .avatar-circle {
     width: 42px;
     height: 42px;
@@ -506,7 +675,13 @@ form input, form select, form textarea {
     font-weight: 700;
 }
 
-.sidebar-menu { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
 .menu-item {
     background: transparent;
     border: none;
@@ -520,18 +695,19 @@ form input, form select, form textarea {
     align-items: center;
     gap: 10px;
 }
-.menu-item.active, .menu-item:hover {
-    background: var(--verde-floresta);
-    color: var(--marfim);
-}
 
-/* ==================== MÉTRICAS, FILTROS E CATÁLOGO ==================== */
+    .menu-item.active, .menu-item:hover {
+        background: var(--verde-floresta);
+        color: var(--marfim);
+    }
+
 .stats-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
     margin-bottom: 28px;
 }
+
 .stat-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -542,9 +718,23 @@ form input, form select, form textarea {
     gap: 14px;
     box-shadow: var(--shadow-card);
 }
-.stat-icon { font-size: 1.6rem; background: var(--bg-soft); padding: 10px; border-radius: 12px; }
-.stat-card strong { display: block; font-size: 1.25rem; }
-.stat-card small { color: var(--text-muted); font-size: 0.82rem; }
+
+.stat-icon {
+    font-size: 1.6rem;
+    background: var(--bg-soft);
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 1.25rem;
+}
+
+.stat-card small {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
 
 .catalog-header {
     display: flex;
@@ -552,7 +742,11 @@ form input, form select, form textarea {
     align-items: center;
     margin-bottom: 18px;
 }
-.results-count { color: var(--verde-eucalipto); font-weight: 700; }
+
+.results-count {
+    color: var(--verde-eucalipto);
+    font-weight: 700;
+}
 
 .filter-box {
     background: var(--bg-surface);
@@ -562,17 +756,40 @@ form input, form select, form textarea {
     margin-bottom: 26px;
     box-shadow: var(--shadow-card);
 }
-.filter-search-row input { margin-bottom: 12px; }
+
+.filter-search-row input {
+    margin-bottom: 12px;
+}
+
 .filter-controls-row {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
 }
-.filter-controls-row select { width: auto; min-width: 180px; margin-bottom: 0; }
-.range-group { display: flex; flex-direction: column; min-width: 190px; }
-.range-group label { font-size: 0.8rem; margin-bottom: 2px; }
-.range-group input { margin-bottom: 0; padding: 0; accent-color: var(--verde-floresta); }
+
+    .filter-controls-row select {
+        width: auto;
+        min-width: 180px;
+        margin-bottom: 0;
+    }
+
+.range-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 190px;
+}
+
+    .range-group label {
+        font-size: 0.8rem;
+        margin-bottom: 2px;
+    }
+
+    .range-group input {
+        margin-bottom: 0;
+        padding: 0;
+        accent-color: var(--verde-floresta);
+    }
 
 .checkbox-pill {
     display: inline-flex;
@@ -585,9 +802,12 @@ form input, form select, form textarea {
     font-size: 0.86rem;
     font-weight: 600;
 }
-.checkbox-pill input { width: auto; margin: 0; }
 
-/* Cards do Catálogo (Inspirado nas fotos 4 e 9) */
+    .checkbox-pill input {
+        width: auto;
+        margin: 0;
+    }
+
 .catalog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -604,7 +824,10 @@ form input, form select, form textarea {
     flex-direction: column;
     transition: transform 0.18s ease;
 }
-.ad-card:hover { transform: translateY(-3px); }
+
+    .ad-card:hover {
+        transform: translateY(-3px);
+    }
 
 .ad-card-banner {
     background: linear-gradient(135deg, var(--verde-floresta), var(--verde-eucalipto));
@@ -634,10 +857,31 @@ form input, form select, form textarea {
     font-size: 1rem;
 }
 
-.ad-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-.ad-card-body h3 { font-size: 1.15rem; }
-.ad-sub { font-size: 0.84rem; color: var(--text-muted); }
-.ad-bio { font-size: 0.88rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ad-card-body {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .ad-card-body h3 {
+        font-size: 1.15rem;
+    }
+
+.ad-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.ad-bio {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 
 .ad-card-footer {
     padding: 14px 18px;
@@ -646,7 +890,6 @@ form input, form select, form textarea {
     gap: 8px;
 }
 
-/* ==================== MAPA INTERATIVO CANTO INFERIOR ESQUERDO ==================== */
 .map-widget {
     position: fixed;
     bottom: 18px;
@@ -660,9 +903,23 @@ form input, form select, form textarea {
     transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
 }
 
-.map-medium { width: 320px; height: 230px; }
-.map-large { width: 540px; height: 400px; max-width: calc(100vw - 36px); max-height: calc(100vh - 110px); }
-.map-mini { width: 52px; height: 52px; border-radius: 50%; }
+.map-medium {
+    width: 320px;
+    height: 230px;
+}
+
+.map-large {
+    width: 540px;
+    height: 400px;
+    max-width: calc(100vw - 36px);
+    max-height: calc(100vh - 110px);
+}
+
+.map-mini {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+}
 
 .map-toolbar {
     height: 36px;
@@ -676,19 +933,26 @@ form input, form select, form textarea {
     font-weight: 700;
 }
 
-.map-size-controls { display: flex; gap: 6px; }
-.map-size-controls button {
-    background: rgba(255,255,255,0.16);
-    border: none;
-    color: #FFF;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.75rem;
+.map-size-controls {
+    display: flex;
+    gap: 6px;
 }
 
-#salvadorMap { width: 100%; height: calc(100% - 36px); }
+    .map-size-controls button {
+        background: rgba(255,255,255,0.16);
+        border: none;
+        color: #FFF;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.75rem;
+    }
+
+#salvadorMap {
+    width: 100%;
+    height: calc(100% - 36px);
+}
 
 .map-mini-btn {
     display: none;
@@ -701,10 +965,15 @@ form input, form select, form textarea {
     cursor: pointer;
 }
 
-.map-mini .map-toolbar, .map-mini #salvadorMap { display: none; }
-.map-mini .map-mini-btn { display: grid; place-items: center; }
+.map-mini .map-toolbar, .map-mini #salvadorMap {
+    display: none;
+}
 
-/* ==================== FORMULÁRIO PROFISSIONAL, ADMIN E MODAL ==================== */
+.map-mini .map-mini-btn {
+    display: grid;
+    place-items: center;
+}
+
 .form-panel-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -712,12 +981,37 @@ form input, form select, form textarea {
     padding: 28px;
     box-shadow: var(--shadow-card);
 }
-.pro-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.full-col { grid-column: 1 / -1; }
-.checkboxes-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
 
-.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.admin-list, .agendamentos-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.pro-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.full-col {
+    grid-column: 1 / -1;
+}
+
+.checkboxes-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.admin-list, .agendamentos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
 .list-row-card {
     background: var(--bg-page);
     border: 1px solid var(--border-color);
@@ -738,6 +1032,7 @@ form input, form select, form textarea {
     padding: 20px;
     z-index: 1400;
 }
+
 .modal-card {
     background: var(--bg-surface);
     border-radius: 20px;
@@ -748,6 +1043,7 @@ form input, form select, form textarea {
     max-height: 90vh;
     overflow-y: auto;
 }
+
 .modal-close {
     position: absolute;
     top: 16px;
@@ -775,7 +1071,16 @@ form input, form select, form textarea {
 }
 
 @media (max-width: 768px) {
-    .topbar-nav { display: none; }
-    .pro-form-grid, .admin-grid { grid-template-columns: 1fr; }
-    .map-medium { width: 250px; height: 190px; }
+    .topbar-nav {
+        display: none;
+    }
+
+    .pro-form-grid, .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-medium {
+        width: 250px;
+        height: 190px;
+    }
 }
