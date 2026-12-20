@@ -6,23 +6,20 @@
     <title>noSSA TERAPIA — Cuidado acessível em Salvador</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/x-icon" href="img/logo.jpeg">
+    <link rel="icon" type="image/x-icon" href="img/logo.png">
 </head>
 <body>
 
     <header class="topbar">
         <div class="topbar-left">
             <button id="btnHamburger" class="icon-btn hidden" title="Abrir menu" aria-label="Menu" onclick="toggleSidebar()">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
+                <i class="bi bi-list" style="font-size: 1.35rem;"></i>
             </button>
             <a href="#" class="brand" onclick="irParaInicio()">
-                <span class="brand-icon">♡</span>
+                <span class="brand-icon"><img src="img/logo.png" alt="Logo noSSA Terapia" /></span>
                 <span class="brand-text">NO<span class="brand-ssa">SSA</span> TERAPIA</span>
             </a>
         </div>
@@ -35,7 +32,7 @@
 
         <div class="topbar-right">
             <button id="btnThemeToggle" class="theme-btn" title="Alternar tema claro/escuro">
-                <span id="themeIcon">🌙</span>
+                <span id="themeIcon"><i class="bi bi-moon-fill"></i></span>
                 <span id="themeLabel">Modo Escuro</span>
             </button>
 
@@ -56,7 +53,7 @@
             <div class="hero-decor-right"></div>
             <div class="hero-decor-left"></div>
             <div class="container hero-content">
-                <span class="pill-tag">✨ Cuidado psicológico acessível em Salvador</span>
+                <span class="pill-tag"><i class="bi bi-stars"></i> Cuidado psicológico acessível em Salvador</span>
                 <h1>Encontre alguém para <span class="highlight-serif">te escutar</span> de verdade</h1>
                 <p class="hero-sub">
                     Psicólogos e psiquiatras verificados em Salvador e online, com valores sociais,
@@ -74,9 +71,9 @@
                     </button>
                 </div>
                 <div class="hero-trust">
-                    <span>✓ Profissionais com CRP/CRM</span>
-                    <span>✓ Atendimento Online e Presencial em Salvador</span>
-                    <span>✓ Valores sociais transparentes</span>
+                    <span><i class="bi bi-check-lg"></i> Profissionais com CRP/CRM</span>
+                    <span><i class="bi bi-check-lg"></i> Atendimento Online e Presencial em Salvador</span>
+                    <span><i class="bi bi-check-lg"></i> Valores sociais transparentes</span>
                 </div>
             </div>
         </section>
@@ -86,7 +83,7 @@
                 <span class="eyebrow">NOSSA REDE DE ACOLHIMENTO</span>
                 <div class="section-header-row">
                     <h2>Profissionais cadastrados na plataforma</h2>
-                    <button class="btn btn-outline" onclick="abrirAuth('login')">Entre para ver valores e agendar →</button>
+                    <button class="btn btn-outline" onclick="abrirAuth('login')">Entre para ver valores e agendar <i class="bi bi-arrow-right"></i></button>
                 </div>
                 <div id="landingCardsGrid" class="landing-grid"></div>
             </div>
@@ -98,17 +95,17 @@
                 <h2>Seu cuidado começa em três passos</h2>
                 <div class="steps-grid">
                     <div class="step-card">
-                        <div class="step-top"><span class="step-icon">🔍</span><span class="step-num">01</span></div>
+                        <div class="step-top"><span class="step-icon"><i class="bi bi-search"></i></span><span class="step-num">01</span></div>
                         <h3>Busque do seu jeito</h3>
                         <p>Após entrar, filtre por bairro de Salvador, valor social, modalidade online ou terapia de casal.</p>
                     </div>
                     <div class="step-card">
-                        <div class="step-top"><span class="step-icon">💬</span><span class="step-num">02</span></div>
+                        <div class="step-top"><span class="step-icon"><i class="bi bi-chat-dots-fill"></i></span><span class="step-num">02</span></div>
                         <h3>Conheça e converse</h3>
                         <p>Veja o perfil do consultório ou clínica no mapa interativo e tire dúvidas direto pelo WhatsApp.</p>
                     </div>
                     <div class="step-card">
-                        <div class="step-top"><span class="step-icon">📅</span><span class="step-num">03</span></div>
+                        <div class="step-top"><span class="step-icon"><i class="bi bi-calendar-check-fill"></i></span><span class="step-num">03</span></div>
                         <h3>Agende com tranquilidade</h3>
                         <p>Escolha data, horário e modalidade diretamente na plataforma e acompanhe seu agendamento.</p>
                     </div>
@@ -125,24 +122,17 @@
                         <p>Cadastre seu consultório próprio ou agência em Salvador, defina seus valores sociais e receba novos pacientes.</p>
                     </div>
                     <button class="btn btn-gold btn-lg" onclick="abrirAuth('cadastro', 'Profissional')">
-                        Cadastrar meu espaço →
+                        Cadastrar meu espaço <i class="bi bi-arrow-right"></i>
                     </button>
                 </div>
             </div>
         </section>
-
-        <footer class="footer">
-            <div class="container footer-inner">
-                <strong>NO<span class="brand-ssa">SSA</span> TERAPIA</strong>
-                <span>Informação e acolhimento não substituem atendimento de emergência (CVV: 188).</span>
-            </div>
-        </footer>
     </main>
 
     <section id="viewAuth" class="view-section hidden">
         <div class="auth-wrapper">
             <div class="auth-card">
-                <button class="back-link" onclick="irParaInicio()">← Voltar à apresentação</button>
+                <button class="back-link" onclick="irParaInicio()"><i class="bi bi-arrow-left"></i> Voltar à apresentação</button>
                 <div class="auth-tabs">
                     <button id="tabLogin" class="auth-tab active" onclick="alternarAbaAuth('login')">Entrar</button>
                     <button id="tabCadastro" class="auth-tab" onclick="alternarAbaAuth('cadastro')">Criar Conta</button>
@@ -176,11 +166,11 @@
                     <div class="role-selector">
                         <label class="role-option">
                             <input type="radio" name="cadRole" value="Cliente" checked />
-                            <span>🧑‍💼 Sou Cliente<small>Buscar e agendar terapias</small></span>
+                            <span><i class="bi bi-person-fill"></i> Sou Cliente<small>Buscar e agendar terapias</small></span>
                         </label>
                         <label class="role-option">
                             <input type="radio" name="cadRole" value="Profissional" />
-                            <span>🩺 Sou Profissional<small>Divulgar consultório/clínica</small></span>
+                            <span><i class="bi bi-clipboard2-pulse-fill"></i> Sou Profissional<small>Divulgar consultório/clínica</small></span>
                         </label>
                     </div>
 
@@ -208,7 +198,7 @@
         <aside id="leftSidebar" class="sidebar">
             <div class="sidebar-header">
                 <span class="brand-text">NO<span class="brand-ssa">SSA</span> TERAPIA</span>
-                <button class="icon-btn" onclick="toggleSidebar(false)">✕</button>
+                <button class="icon-btn" onclick="toggleSidebar(false)"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div class="sidebar-profile">
@@ -221,30 +211,30 @@
 
             <nav class="sidebar-menu">
                 <button class="menu-item active" data-panel="panelCatalogo" onclick="trocarPainel('panelCatalogo')">
-                    <span>🏠</span> Início (Catálogo Principal)
+                    <i class="bi bi-house-door-fill"></i> Início (Catálogo Principal)
                 </button>
                 <button class="menu-item" onclick="irParaInicio()">
-                    <span>👋</span> Tela de Boas-Vindas
+                    <i class="bi bi-hand-wave-fill"></i> Tela de Boas-Vindas
                 </button>
                 <button id="menuMeusAgendamentos" class="menu-item" data-panel="panelAgendamentos" onclick="trocarPainel('panelAgendamentos')">
-                    <span>📅</span> Meus Agendamentos
+                    <i class="bi bi-calendar-event-fill"></i> Meus Agendamentos
                 </button>
                 <button id="menuMeuAnuncio" class="menu-item hidden" data-panel="panelAnuncio" onclick="trocarPainel('panelAnuncio')">
-                    <span>🩺</span> Adicionar / Editar Anúncio
+                    <i class="bi bi-clipboard2-pulse-fill"></i> Adicionar / Editar Anúncio
                 </button>
                 <button id="menuNotifProf" class="menu-item hidden" data-panel="panelNotifProf" onclick="trocarPainel('panelNotifProf')">
-                    <span>🔔</span> Notificações de Agendamento
+                    <i class="bi bi-bell-fill"></i> Notificações de Agendamento
                 </button>
                 <button id="menuNotifAdmin" class="menu-item hidden" data-panel="panelNotifAdmin" onclick="trocarPainel('panelNotifAdmin')">
-                    <span>📢</span> Notificações de Novos Anúncios
+                    <i class="bi bi-megaphone-fill"></i> Notificações de Novos Anúncios
                 </button>
                 <button id="menuAdmin" class="menu-item hidden" data-panel="panelAdmin" onclick="trocarPainel('panelAdmin')">
-                    <span>🛡️</span> Painel Administrador
+                    <i class="bi bi-shield-lock-fill"></i> Painel Administrador
                 </button>
             </nav>
 
             <div class="sidebar-footer">
-                <button class="btn btn-danger btn-block" onclick="sairDoSistema()">🚪 Sair do sistema</button>
+                <button class="btn btn-danger btn-block" onclick="sairDoSistema()"><i class="bi bi-box-arrow-right"></i> Sair do sistema</button>
             </div>
         </aside>
 
@@ -254,28 +244,28 @@
                 <div class="container">
                     <div class="stats-row">
                         <div class="stat-card">
-                            <span class="stat-icon">🏥</span>
+                            <span class="stat-icon"><i class="bi bi-hospital-fill"></i></span>
                             <div>
                                 <strong id="statTotalAnuncios">0</strong>
                                 <small>Consultórios e profissionais</small>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <span class="stat-icon">💚</span>
+                            <span class="stat-icon"><i class="bi bi-heart-fill"></i></span>
                             <div>
                                 <strong id="statMenorValor">R$ 40</strong>
                                 <small>Menor valor social</small>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <span class="stat-icon">📍</span>
+                            <span class="stat-icon"><i class="bi bi-geo-alt-fill"></i></span>
                             <div>
-                                <strong>Salvador - BA</strong>  
+                                <strong>Salvador - BA</strong>
                                 <small>Atendimento local e online</small>
                             </div>
                         </div>
                         <div class="stat-card">
-                            <span class="stat-icon">💑</span>
+                            <span class="stat-icon"><i class="bi bi-people-fill"></i></span>
                             <div>
                                 <strong id="statCasal">Disponível</strong>
                                 <small>Terapia individual e casal</small>
@@ -290,7 +280,7 @@
 
                     <div class="filter-box">
                         <div class="filter-search-row">
-                            <input type="text" id="filtroTermo" placeholder="🔍 Pesquise por terapeuta, especialidade (ansiedade, TCC...) ou bairro de Salvador..." oninput="aplicarFiltros()" />
+                            <input type="text" id="filtroTermo" placeholder="Pesquise por terapeuta, especialidade (ansiedade, TCC...) ou bairro de Salvador..." oninput="aplicarFiltros()" />
                         </div>
                         <div class="filter-controls-row">
                             <select id="filtroCategoria" onchange="aplicarFiltros()">
@@ -336,7 +326,7 @@
                 <div class="container">
                     <div class="catalog-header">
                         <h1>Meus Agendamentos</h1>
-                        <button class="btn btn-outline" onclick="carregarAgendamentos()">↻ Atualizar</button>
+                        <button class="btn btn-outline" onclick="carregarAgendamentos()"><i class="bi bi-arrow-clockwise"></i> Atualizar</button>
                     </div>
                     <div id="listaAgendamentos" class="agendamentos-list"></div>
                 </div>
@@ -346,7 +336,7 @@
                 <div class="container">
                     <div class="form-panel-card">
                         <h2>Divulgar Consultório ou Serviço de Terapia</h2>
-                        <p class="auth-desc">Preencha os dados do seu atendimento. Para aparecer no mapa de Salvador, escolha o bairro abaixo.</p>
+                        <p class="auth-desc">Preencha os dados do seu atendimento. Digite o CEP ou clique no mapa de Salvador para preencher o endereço automaticamente.</p>
 
                         <form id="formPerfilProfissional" onsubmit="salvarAnuncioProfissional(event)" class="pro-form-grid">
                             <div>
@@ -377,23 +367,25 @@
                             </div>
                             <div>
                                 <label>Valor da Sessão (R$)</label>
-                                <input type="number" id="profValor" required min="20" step="5" placeholder="Ex: 50" />
+                                <input type="number" id="profValor" required min="0" step="any" placeholder="Ex: 67" />
                             </div>
                             <div>
-                                <label>Bairro em Salvador (para pino no mapa)</label>
-                                <select id="profBairro" required>
-                                    <option value="Itapuã">Itapuã</option>
-                                    <option value="Pituba">Pituba</option>
-                                    <option value="Barra">Barra</option>
-                                    <option value="Rio Vermelho">Rio Vermelho</option>
-                                    <option value="Cabula">Cabula</option>
-                                    <option value="Liberdade">Liberdade</option>
-                                    <option value="Caminho das Árvores">Caminho das Árvores</option>
-                                </select>
+                                <label>CEP (opcional — preenche endereço)</label>
+                                <input type="text" id="profCep" placeholder="Ex: 41630-000" maxlength="9" onblur="buscarPorCep()" />
                             </div>
                             <div>
+                                <label>Bairro em Salvador</label>
+                                <input type="text" id="profBairro" required placeholder="Ex: Pituba, Itapuã..." />
+                            </div>
+                            <div class="full-col">
                                 <label>Endereço Completo</label>
                                 <input type="text" id="profEndereco" required placeholder="Rua, número e ponto de referência" />
+                            </div>
+                            <div class="full-col">
+                                <label>Ou clique no mapa de Salvador para marcar o consultório:</label>
+                                <div id="mapaPicker" style="height:240px; width:100%; border-radius:12px; border:1px solid var(--border-color); margin-bottom:10px;"></div>
+                                <input type="hidden" id="profLat" />
+                                <input type="hidden" id="profLng" />
                             </div>
                             <div class="full-col checkboxes-row">
                                 <label class="checkbox-pill"><input type="checkbox" id="profOnline" checked /> Atendimento Online</label>
@@ -416,7 +408,7 @@
                 <div class="container">
                     <div class="catalog-header">
                         <h1>Notificações de Agendamento</h1>
-                        <button class="btn btn-outline" onclick="carregarNotificacoesProfissional()">↻ Atualizar</button>
+                        <button class="btn btn-outline" onclick="carregarNotificacoesProfissional()"><i class="bi bi-arrow-clockwise"></i> Atualizar</button>
                     </div>
                     <div id="listaNotifProf" class="agendamentos-list"></div>
                 </div>
@@ -426,7 +418,7 @@
                 <div class="container">
                     <div class="catalog-header">
                         <h1>Notificações de Novos Anúncios</h1>
-                        <button class="btn btn-outline" onclick="carregarNotificacoesAdmin()">↻ Atualizar</button>
+                        <button class="btn btn-outline" onclick="carregarNotificacoesAdmin()"><i class="bi bi-arrow-clockwise"></i> Atualizar</button>
                     </div>
                     <div id="listaNotifAdmin" class="agendamentos-list"></div>
                 </div>
@@ -454,23 +446,30 @@
 
         <div id="mapWidget" class="map-widget map-medium">
             <div class="map-toolbar">
-                <span class="map-title">📍 Salvador - BA</span>
+                <span class="map-title"><i class="bi bi-geo-alt-fill"></i> Salvador - BA</span>
                 <div class="map-size-controls">
-                    <button type="button" onclick="mudarTamanhoMapa('large')" title="Expandir mapa">⬜</button>
-                    <button type="button" onclick="mudarTamanhoMapa('medium')" title="Tamanho médio">▣</button>
-                    <button type="button" onclick="mudarTamanhoMapa('mini')" title="Minimizar mapa">—</button>
+                    <button type="button" onclick="mudarTamanhoMapa('large')" title="Expandir mapa"><i class="bi bi-arrows-fullscreen"></i></button>
+                    <button type="button" onclick="mudarTamanhoMapa('medium')" title="Tamanho médio"><i class="bi bi-aspect-ratio"></i></button>
+                    <button type="button" onclick="mudarTamanhoMapa('mini')" title="Minimizar mapa"><i class="bi bi-dash-lg"></i></button>
                 </div>
             </div>
             <div id="salvadorMap"></div>
             <button type="button" id="mapMiniTrigger" class="map-mini-btn" onclick="mudarTamanhoMapa('medium')" title="Abrir Mapa de Salvador">
-                🗺️
+                <i class="bi bi-map-fill"></i>
             </button>
         </div>
     </div>
 
+    <footer class="footer">
+        <div class="container footer-inner">
+            <strong>NO<span class="brand-ssa">SSA</span> TERAPIA</strong>
+            <span>Informação e acolhimento não substituem atendimento de emergência (CVV: 188).</span>
+        </div>
+    </footer>
+
     <div id="modalDetalhes" class="modal-backdrop hidden" onclick="fecharModalSeFora(event)">
         <div class="modal-card">
-            <button class="modal-close" onclick="fecharModalDetalhes()">✕</button>
+            <button class="modal-close" onclick="fecharModalDetalhes()"><i class="bi bi-x-lg"></i></button>
             <div id="modalConteudo"></div>
         </div>
     </div>

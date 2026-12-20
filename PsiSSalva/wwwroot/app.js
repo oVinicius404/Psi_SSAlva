@@ -15,6 +15,8 @@ let todosProfissionais = [];
 let usuarioAtual = null;
 let mapaSalvador = null;
 let camadaMarcadores = null;
+let mapaPicker = null;
+let marcadorPicker = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     configurarTemaInicial();
@@ -40,8 +42,8 @@ function configurarTemaInicial() {
 function aplicarTema(tema) {
     document.documentElement.setAttribute('data-theme', tema);
     localStorage.setItem('nossa_theme', tema);
-    document.getElementById('themeIcon').textContent = tema === 'light' ? '🌙' : '☀️';
-    document.getElementById('themeLabel').textContent = tema === 'light' ? 'Modo Escuro' : 'Modo Claro';
+    document.getElementById('themeIcon').innerHTML = tema === 'light' ? '<i class="bi bi-moon-fill"></i>' : '<i class="bi bi-sun-fill"></i>';
+    document.getElementById('themeLabel').textContent = tema === 'light' ? 'Invert Colors' : 'Invert Colors';
 }
 
 function irParaInicio() {
@@ -153,7 +155,15 @@ function sairDoSistema() {
 
 function decodificarJwt(token) {
     try {
-        const payload = JSON.parse(atob(token.split('.')[1]));
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(
+            atob(base64)
+                .split('')
+                .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                .join('')
+        );
+        const payload = JSON.parse(jsonPayload);
         return {
             id: payload.nameid || payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'],
             nome: payload.unique_name || payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'],
@@ -225,6 +235,7 @@ async function carregarProfissionais() {
 
         renderizarLandingCards(todosProfissionais);
         atualizarMetricas(todosProfissionais);
+        atualizarOpcoesBairros(todosProfissionais);
         aplicarFiltros();
     } catch (err) {
         console.error('Erro ao buscar profissionais:', err);
@@ -251,7 +262,7 @@ function renderizarLandingCards(lista) {
                     <span class="tag-pill">${p.cidade || 'Salvador - BA'}</span>
                 </div>
                 <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
-                    <small class="ad-sub">${p.atendimentoOnline ? '💻 Online' : ''} ${p.atendimentoPresencial ? '📍 Presencial' : ''}</small>
+                    <small class="ad-sub">${p.atendimentoOnline ? '<i class="bi bi-laptop"></i> Online' : ''} ${p.atendimentoPresencial ? '<i class="bi bi-geo-alt-fill"></i> Presencial' : ''}</small>
                     <button class="btn btn-primary" onclick="abrirAuth('login')">Ver detalhes</button>
                 </div>
             </article>
@@ -323,7 +334,7 @@ function renderizarCatalogo(lista) {
             <div class="ad-card-body">
                 <h3>${p.nomeAgenciaOuClinica || p.nome}</h3>
                 <div class="ad-sub"><strong>Profissional:</strong> ${p.nome}</div>
-                <div class="ad-sub">📍 ${p.cidade || 'Salvador'} • 📞 ${p.telefone || 'Contato na plataforma'}</div>
+                <div class="ad-sub"><i class="bi bi-geo-alt-fill"></i> ${p.cidade || 'Salvador'} • <i class="bi bi-telephone-fill"></i> ${p.telefone || 'Contato na plataforma'}</div>
                 <p class="ad-bio">${p.bio || ''}</p>
                 <div class="tags-row">
                     <span class="tag-pill">${p.especialidade}</span>
@@ -346,6 +357,11 @@ function abrirDetalhesAnuncio(id) {
     const telLimpo = (p.telefone || '').replace(/\D/g, '');
     const linkWhats = `https://wa.me/55${telLimpo}?text=${encodeURIComponent(`Olá ${p.nome}, encontrei seu perfil na noSSA Terapia e gostaria de saber mais sobre as sessões.`)}`;
 
+    const ehMeuAnuncio = usuarioAtual && (
+        (p.usuarioId && String(p.usuarioId) === String(usuarioAtual.id)) ||
+        (p.nome && p.nome.trim().toLowerCase() === usuarioAtual.nome.trim().toLowerCase())
+    );
+
     document.getElementById('modalConteudo').innerHTML = `
         <span class="badge-type">${p.categoria} • ${p.registroProfissional}</span>
         <h2 style="margin:10px 0 4px;">${p.nomeAgenciaOuClinica || p.nome}</h2>
@@ -358,7 +374,7 @@ function abrirDetalhesAnuncio(id) {
         <div class="tags-row" style="margin-bottom:16px;">
             <span class="tag-pill">Especialidade: ${p.especialidade}</span>
             <span class="tag-pill">Vínculo: ${p.tipoVinculo === 'Agencia' ? 'Clínica/Agência' : 'Consultório Próprio'}</span>
-            ${p.terapiaCasal ? '<span class="tag-pill">💑 Atende Casal</span>' : ''}
+            ${p.terapiaCasal ? '<span class="tag-pill"><i class="bi bi-people-fill"></i> Atende Casal</span>' : ''}
         </div>
 
         <p class="ad-sub" style="margin-bottom:18px;">
@@ -368,37 +384,56 @@ function abrirDetalhesAnuncio(id) {
 
         <hr style="border:none; border-top:1px solid var(--border-color); margin:16px 0;" />
 
-        <h3 style="margin-bottom:10px;">Agendar Sessão</h3>
-        <form onsubmit="confirmarAgendamento(event, ${p.id})">
-            <label>Data e Horário</label>
-            <input type="datetime-local" id="agDataHora" required />
-
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <div>
-                    <label>Modalidade</label>
-                    <select id="agModalidade">
-                        ${p.atendimentoOnline ? '<option value="Online">Online</option>' : ''}
-                        ${p.atendimentoPresencial ? '<option value="Presencial">Presencial (Salvador)</option>' : ''}
-                    </select>
-                </div>
-                <div>
-                    <label>Tipo de Terapia</label>
-                    <select id="agTipo">
-                        <option value="Individual">Individual</option>
-                        ${p.terapiaCasal ? '<option value="Casal">Terapia de Casal</option>' : ''}
-                    </select>
-                </div>
+        ${ehMeuAnuncio ? `
+            <div style="margin-top:12px;">
+                <p class="ad-sub" style="margin-bottom:10px;">Este é o seu anúncio publicado.</p>
+                <button type="button" class="btn btn-primary btn-block" onclick="fecharModalDetalhes(); trocarPainel('panelAnuncio');">
+                    <i class="bi bi-pencil-square"></i> Editar Meu Anúncio
+                </button>
             </div>
+        ` : `
+            <h3 style="margin-bottom:10px;">Agendar Sessão</h3>
+            <form onsubmit="confirmarAgendamento(event, ${p.id})">
+                <label>Data e Horário</label>
+                <input type="datetime-local" id="agDataHora" required />
 
-            <label>Observações (opcional)</label>
-            <input type="text" id="agObs" placeholder="Ex: Primeira sessão, preferência de horário..." />
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div>
+                        <label>Modalidade</label>
+                        <select id="agModalidade">
+                            ${p.atendimentoOnline ? '<option value="Online">Online</option>' : ''}
+                            ${p.atendimentoPresencial ? '<option value="Presencial">Presencial (Salvador)</option>' : ''}
+                        </select>
+                    </div>
+                    <div>
+                        <label>Tipo de Terapia</label>
+                        <select id="agTipo">
+                            <option value="Individual">Individual</option>
+                            ${p.terapiaCasal ? '<option value="Casal">Terapia de Casal</option>' : ''}
+                        </select>
+                    </div>
+                </div>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-                <button type="submit" class="btn btn-primary" style="flex:1;">Confirmar Agendamento</button>
-                <a href="${linkWhats}" target="_blank" class="btn btn-secondary">💬 WhatsApp</a>
-            </div>
-        </form>
+                <label>Observações (opcional)</label>
+                <input type="text" id="agObs" placeholder="Ex: Primeira sessão, preferência de horário..." />
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Confirmar Agendamento</button>
+                    <a href="${linkWhats}" target="_blank" class="btn btn-secondary"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                </div>
+            </form>
+        `}
     `;
+
+    const inputData = document.getElementById('agDataHora');
+    if (inputData) {
+        const agora = new Date();
+        const maxData = new Date();
+        maxData.setMonth(maxData.getMonth() + 6);
+        const toLocalISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        inputData.min = toLocalISO(agora);
+        inputData.max = toLocalISO(maxData);
+    }
 
     document.getElementById('modalDetalhes').classList.remove('hidden');
 }
@@ -441,33 +476,124 @@ async function confirmarAgendamento(e, profissionalId) {
     mostrarToast('Agendamento solicitado com sucesso!');
 }
 
+function inicializarMapaPicker(latInicial = -12.9777, lngInicial = -38.4550) {
+    setTimeout(() => {
+        if (!mapaPicker) {
+            mapaPicker = L.map('mapaPicker', {
+                center: [latInicial, lngInicial],
+                zoom: 12
+            });
+            L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`, {
+                attribution: '&copy; MapTiler &copy; OpenStreetMap'
+            }).addTo(mapaPicker);
+
+            mapaPicker.on('click', async (e) => {
+                const { lat, lng } = e.latlng;
+                posicionarMarcadorPicker(lat, lng);
+                await preencherEnderecoPorCoordenadas(lat, lng);
+            });
+        } else {
+            mapaPicker.setView([latInicial, lngInicial], 14);
+            mapaPicker.invalidateSize();
+        }
+        posicionarMarcadorPicker(latInicial, lngInicial);
+    }, 200);
+}
+
+function posicionarMarcadorPicker(lat, lng) {
+    document.getElementById('profLat').value = lat;
+    document.getElementById('profLng').value = lng;
+    if (marcadorPicker) {
+        marcadorPicker.setLatLng([lat, lng]);
+    } else if (mapaPicker) {
+        marcadorPicker = L.marker([lat, lng]).addTo(mapaPicker);
+    }
+}
+
+async function buscarPorCep() {
+    const cep = document.getElementById('profCep').value.replace(/\D/g, '');
+    if (cep.length !== 8) return;
+
+    try {
+        const resp = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const dados = await resp.json();
+        if (dados.erro) {
+            mostrarToast('CEP não encontrado.');
+            return;
+        }
+        if (dados.bairro) document.getElementById('profBairro').value = dados.bairro;
+        const rua = [dados.logradouro, dados.complemento].filter(Boolean).join(', ');
+        if (rua) document.getElementById('profEndereco').value = rua;
+
+        const query = encodeURIComponent(`${dados.logradouro}, ${dados.bairro}, Salvador, Bahia, Brasil`);
+        const geoResp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}`);
+        const geo = await geoResp.json();
+        if (geo.length > 0) {
+            const lat = parseFloat(geo[0].lat);
+            const lng = parseFloat(geo[0].lon);
+            if (mapaPicker) mapaPicker.setView([lat, lng], 16);
+            posicionarMarcadorPicker(lat, lng);
+        }
+    } catch {
+        mostrarToast('Erro ao consultar CEP.');
+    }
+}
+
+async function preencherEnderecoPorCoordenadas(lat, lng) {
+    try {
+        const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+        const dados = await resp.json();
+        if (dados.address) {
+            const bairro = dados.address.suburb || dados.address.neighbourhood || dados.address.city_district || '';
+            const rua = [dados.address.road, dados.address.house_number].filter(Boolean).join(', ');
+            if (bairro) document.getElementById('profBairro').value = bairro;
+            if (rua) document.getElementById('profEndereco').value = rua;
+            if (dados.address.postcode) document.getElementById('profCep').value = dados.address.postcode;
+        }
+    } catch {
+        mostrarToast('Não foi possível obter o endereço desse ponto.');
+    }
+}
+
 function preencherFormularioEdicao() {
-    const meuAnuncio = todosProfissionais.find(p => p.nome === usuarioAtual.nome);
-    if (!meuAnuncio) return;
+    const meuAnuncio = todosProfissionais.find(p =>
+        (p.usuarioId && String(p.usuarioId) === String(usuarioAtual.id)) ||
+        (p.nome && p.nome.trim().toLowerCase() === usuarioAtual.nome.trim().toLowerCase())
+    );
+    if (!meuAnuncio) {
+        inicializarMapaPicker();
+        return;
+    }
 
     document.getElementById('profCategoria').value = meuAnuncio.categoria || 'Psicologo';
     document.getElementById('profRegistro').value = meuAnuncio.registroProfissional || '';
     document.getElementById('profVinculo').value = meuAnuncio.tipoVinculo || 'ConsultorioProprio';
     document.getElementById('profClinica').value = meuAnuncio.nomeAgenciaOuClinica || '';
     document.getElementById('profEspecialidade').value = meuAnuncio.especialidade || '';
-    document.getElementById('profValor').value = meuAnuncio.valorSessao || '';
+    document.getElementById('profValor').value = meuAnuncio.valorSessao ?? '';
     document.getElementById('profEndereco').value = meuAnuncio.endereco || '';
     document.getElementById('profOnline').checked = !!meuAnuncio.atendimentoOnline;
     document.getElementById('profPresencial').checked = !!meuAnuncio.atendimentoPresencial;
     document.getElementById('profCasal').checked = !!meuAnuncio.terapiaCasal;
     document.getElementById('profBio').value = meuAnuncio.bio || '';
 
-    const bairroEncontrado = Object.keys(BAIRROS_SALVADOR).find(b =>
-        meuAnuncio.cidade && meuAnuncio.cidade.includes(b)
-    );
-    if (bairroEncontrado) document.getElementById('profBairro').value = bairroEncontrado;
+    const bairroLimpo = (meuAnuncio.cidade || '').replace('Salvador - ', '').trim();
+    document.getElementById('profBairro').value = bairroLimpo;
+
+    const lat = meuAnuncio.latitude || -12.9777;
+    const lng = meuAnuncio.longitude || -38.4550;
+    inicializarMapaPicker(lat, lng);
 }
 
 async function salvarAnuncioProfissional(e) {
     e.preventDefault();
     const token = localStorage.getItem('nossa_token');
-    const bairro = document.getElementById('profBairro').value;
-    const coords = BAIRROS_SALVADOR[bairro] || [-12.9714, -38.5014];
+    const latInput = parseFloat(document.getElementById('profLat').value);
+    const lngInput = parseFloat(document.getElementById('profLng').value);
+    const bairro = document.getElementById('profBairro').value.trim();
+    const coords = (!isNaN(latInput) && !isNaN(lngInput))
+        ? [latInput, lngInput]
+        : (BAIRROS_SALVADOR[bairro] || [-12.9714, -38.5014]);
 
     const payload = {
         categoria: document.getElementById('profCategoria').value,
@@ -504,6 +630,25 @@ async function salvarAnuncioProfissional(e) {
     }
 }
 
+function atualizarOpcoesBairros(lista) {
+    const select = document.getElementById('filtroBairro');
+    if (!select) return;
+
+    const valorAtual = select.value;
+    const bairrosUnicos = [...new Set(
+        lista
+            .map(p => (p.cidade || '').replace('Salvador - ', '').trim())
+            .filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+    select.innerHTML = `<option value="">Todos os bairros (Salvador)</option>` +
+        bairrosUnicos.map(b => `<option value="${b}">${b}</option>`).join('');
+
+    if (bairrosUnicos.includes(valorAtual)) {
+        select.value = valorAtual;
+    }
+}
+
 async function carregarAgendamentos() {
     const token = localStorage.getItem('nossa_token');
     const resp = await fetch(`${API_URL}/Agendamentos/meus`, {
@@ -520,11 +665,11 @@ async function carregarAgendamentos() {
     box.innerHTML = lista.map(a => `
         <div class="list-row-card">
             <div>
-                <strong>${a.profissional}</strong> • <span class="role-pill">${a.status}</span>
-                <div class="ad-sub">Paciente: ${a.cliente} | Data: ${new Date(a.dataHora).toLocaleString('pt-BR')}</div>
+                <strong>${a.profissional || usuarioAtual.nome}</strong> • <span class="role-pill">${a.status}</span>
+                <div class="ad-sub">Paciente: ${a.cliente || usuarioAtual.nome} | Data: ${new Date(a.dataHora).toLocaleString('pt-BR')}</div>
                 <div class="ad-sub">${a.modalidade} • ${a.tipoSessao} • R$ ${a.valor}</div>
             </div>
-            ${usuarioAtual.role !== 'Cliente' ? `
+            ${usuarioAtual.role !== 'Cliente' && a.status !== 'Confirmado' ? `
                 <button class="btn btn-primary" onclick="confirmarStatusAgendamento(${a.id})">Confirmar</button>
             ` : ''}
         </div>
@@ -561,7 +706,7 @@ async function carregarNotificacoesProfissional() {
     box.innerHTML = lista.map(a => `
         <div class="list-row-card" style="flex-direction:column; align-items:flex-start;">
             <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <strong>🔔 Novo agendamento de ${a.cliente}</strong>
+                <strong><i class="bi bi-bell-fill"></i> Novo agendamento de ${a.cliente || 'Cliente'}</strong>
                 <span class="role-pill">${a.status}</span>
             </div>
             ${a.telefoneCliente ? `<div class="ad-sub"><strong>WhatsApp do Cliente:</strong> ${a.telefoneCliente}</div>` : ''}
@@ -593,7 +738,7 @@ async function carregarNotificacoesAdmin() {
     const recentes = [...todosProfissionais].sort((a, b) => b.id - a.id);
     box.innerHTML = recentes.map(p => `
         <div class="list-row-card" style="flex-direction:column; align-items:flex-start;">
-            <strong>📢 Um novo anúncio foi adicionado no site:</strong>
+            <strong><i class="bi bi-megaphone-fill"></i> Um novo anúncio foi adicionado no site:</strong>
             <div class="ad-sub">
                 <strong>Consultório/Clínica:</strong> ${p.nomeAgenciaOuClinica || p.nome} |
                 <strong>Profissional:</strong> ${p.nome} (${p.categoria} • ${p.registroProfissional})
@@ -718,4 +863,4 @@ function mostrarToast(msg) {
     toast.textContent = msg;
     toast.classList.remove('hidden');
     setTimeout(() => toast.classList.add('hidden'), 3200);
-}
+} 

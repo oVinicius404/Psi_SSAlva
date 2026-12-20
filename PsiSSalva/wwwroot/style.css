@@ -88,18 +88,27 @@ h1, h2, h3, .highlight-serif {
     font-weight: 800;
     font-size: 1.25rem;
     letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 .brand-icon {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--verde-floresta);
+    background: var(--areia-dourada);
     color: var(--marfim);
     display: grid;
     place-items: center;
     font-size: 1rem;
+    flex-shrink: 0;
+    overflow: hidden;
 }
+
+    .brand-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
 
 .brand-ssa {
     color: var(--areia-dourada);
@@ -137,6 +146,7 @@ h1, h2, h3, .highlight-serif {
     display: flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
 }
 
 .icon-btn {
@@ -149,6 +159,7 @@ h1, h2, h3, .highlight-serif {
     cursor: pointer;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
 }
 
 .btn {
@@ -1071,8 +1082,57 @@ form input, form select, form textarea {
 }
 
 @media (max-width: 768px) {
+    .topbar {
+        padding: 0 12px;
+        gap: 6px;
+    }
+
+    .topbar-left, .topbar-right {
+        gap: 8px;
+    }
+
     .topbar-nav {
         display: none;
+    }
+
+    .brand {
+        font-size: 0.95rem;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .brand-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+    }
+
+    .brand-ssa {
+        padding: 1px 5px;
+    }
+
+    #themeLabel,
+    #userNameDisplay,
+    #userRolePill {
+        display: none;
+    }
+
+    .theme-btn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
     }
 
     .pro-form-grid, .admin-grid {
@@ -1080,7 +1140,7 @@ form input, form select, form textarea {
     }
 
     .map-medium {
-        width: 250px;
-        height: 190px;
+        width: 240px;
+        height: 180px;
     }
 }
