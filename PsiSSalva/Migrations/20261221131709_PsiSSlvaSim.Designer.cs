@@ -12,8 +12,8 @@ using PsiSSalva.Data;
 namespace PsiSSalva.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261215143852_Inicial")]
-    partial class Inicial
+    [Migration("20261221131709_PsiSSlvaSim")]
+    partial class PsiSSlvaSim
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
