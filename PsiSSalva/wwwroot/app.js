@@ -194,7 +194,7 @@ async function entrarNoDashboard() {
     const isProf = usuarioAtual.role === 'Profissional';
     const isAdmin = usuarioAtual.role === 'Admin';
 
-    document.getElementById('menuMeuAnuncio').classList.toggle('hidden', !(isProf || isAdmin));
+    document.getElementById('menuMeuAnuncio').classList.toggle('hidden', !isProf);
     document.getElementById('menuNotifProf').classList.toggle('hidden', !isProf);
     document.getElementById('menuNotifAdmin').classList.toggle('hidden', !isAdmin);
     document.getElementById('menuAdmin').classList.toggle('hidden', !isAdmin);
@@ -827,6 +827,10 @@ function inicializarMapaSalvador() {
 
     camadaMarcadores = L.layerGroup().addTo(mapaSalvador);
     atualizarMarcadoresMapa(todosProfissionais);
+
+    camadaMarcadores = L.layerGroup().addTo(mapaSalvador);
+    atualizarMarcadoresMapa(todosProfissionais);
+    carregarPontosExternosMapa();
 }
 
 function atualizarMarcadoresMapa(lista) {
@@ -864,3 +868,104 @@ function mostrarToast(msg) {
     toast.classList.remove('hidden');
     setTimeout(() => toast.classList.add('hidden'), 3200);
 } 
+
+let pontosExternosCache = [];
+
+async function carregarPontosExternosMapa() {
+    if (!mapaSalvador) return;
+
+    try {
+        const resp = await fetch('saude_mental_salvador.json');
+        if (!resp.ok) return;
+
+        const geojson = await resp.json();
+        pontosExternosCache = geojson.features || [];
+
+        L.geoJSON(geojson, {
+            pointToLayer: (feature, latlng) => {
+                return L.circleMarker(latlng, {
+                    radius: 6,
+                    fillColor: '#739D91',
+                    color: '#173D3A',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.85
+                });
+            },
+            onEachFeature: (feature, layer) => {
+                const index = pontosExternosCache.indexOf(feature);
+                const props = feature.properties || {};
+                const nome = props.name || 'Local de Saúde Mental';
+                const bairro = props['addr:suburb'] || 'Salvador - BA';
+
+                layer.bindPopup(`
+                    <strong>${nome}</strong><br>
+                    <small>${bairro}</small><br>
+                    <button onclick="abrirDetalhesPontoExterno(${index})" style="margin-top:6px; padding:4px 10px; background:#173D3A; color:#F3EDE0; border:none; border-radius:6px; cursor:pointer; width:100%;">
+                        Ver Detalhes
+                    </button>
+                `);
+            }
+        }).addTo(mapaSalvador);
+    } catch (err) {
+        console.error('Erro ao carregar pontos externos do mapa:', err);
+    }
+}
+
+function abrirDetalhesPontoExterno(index) {
+    const feature = pontosExternosCache[index];
+    if (!feature) return;
+
+    const props = feature.properties || {};
+    const coords = feature.geometry?.coordinates || [];
+    const lng = coords[0];
+    const lat = coords[1];
+
+    const nome = props.name || 'Local de Saúde Mental';
+    const rua = props['addr:street'] || '';
+    const numero = props['addr:housenumber'] || '';
+    const bairro = props['addr:suburb'] || 'Salvador - BA';
+    const endereco = rua ? `${rua}${numero ? ', ' + numero : ''} - ${bairro}` : bairro;
+
+    const telefone = props.phone || props['contact:phone'] || '';
+    const horario = props.opening_hours || '';
+    const site = props.website || props['contact:website'] || '';
+    const tipo = props.healthcare || props.amenity || props.office || 'Saúde Mental';
+
+    const linkMaps = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+    const linkGoogle = `https://www.google.com/search?q=${encodeURIComponent(nome + ' Salvador BA')}`;
+
+    document.getElementById('modalConteudo').innerHTML = `
+        <span class="badge-type">Rede Pública / Externa</span>
+        <h2 style="margin:10px 0 6px;">${nome}</h2>
+        <p class="ad-sub" style="margin-bottom:14px;">
+            <i class="bi bi-geo-alt-fill"></i> ${endereco}
+        </p>
+
+        <div class="tags-row" style="margin-bottom:16px;">
+            <span class="tag-pill">${tipo}</span>
+            <span class="tag-pill">Fonte: OpenStreetMap</span>
+        </div>
+
+        ${telefone ? `<p class="ad-sub" style="margin-bottom:8px;"><strong><i class="bi bi-telephone-fill"></i> Telefone:</strong> ${telefone}</p>` : ''}
+        ${horario ? `<p class="ad-sub" style="margin-bottom:8px;"><strong><i class="bi bi-clock-fill"></i> Horário:</strong> ${horario}</p>` : ''}
+
+        <hr style="border:none; border-top:1px solid var(--border-color); margin:16px 0;" />
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            ${site ? `
+                <a href="${site}" target="_blank" rel="noopener" class="btn btn-primary btn-block">
+                    <i class="bi bi-globe"></i> Acessar Site Oficial
+                </a>
+            ` : ''}
+            <a href="${linkMaps}" target="_blank" rel="noopener" class="btn btn-secondary btn-block">
+                <i class="bi bi-map-fill"></i> Ver Rota no Google Maps
+            </a>
+            <a href="${linkGoogle}" target="_blank" rel="noopener" class="btn btn-outline btn-block">
+                <i class="bi bi-search"></i> Buscar Contato e Informações no Google
+            </a>
+        </div>
+    `;
+
+    document.getElementById('modalDetalhes').classList.remove('hidden');
+}

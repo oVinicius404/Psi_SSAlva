@@ -1,0 +1,826 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-21T01:46:58Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "relation/18718661",
+      "properties": {
+        "@id": "relation/18718661",
+        "addr:city": "Salvador",
+        "addr:housenumber": "240",
+        "addr:postcode": "40110-170",
+        "addr:street": "Rua Padre Feijó",
+        "addr:suburb": "Canela",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "healthcare:speciality": "general;psychiatry;community;orthopaedics;cardiology;otolaryngology",
+        "name": "Ambulatório Prof. Francisco De Magalhães Neto, M.D. | AMN | HUPES |  EBSERH | FAMEB | UFBA ꎺ | SUS",
+        "nat_name": "Ambulatório Prof. Francisco De Magalhães Neto, M.D. | AMN | HUPES |  EBSERH | FAMEB | UFBA ꎺ | SUS",
+        "official_name": "Ambulatório Prof. Francisco De Magalhães Neto, M.D. | AMN | HUPES |  EBSERH | FAMEB | UFBA ꎺ | SUS",
+        "opening_hours": "Mo-Fr 08:00-17:00",
+        "phone": "+55 71 3283-8380",
+        "type": "multipolygon",
+        "website": "http://www.ufba.br/",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5188647,
+          -12.9941215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "relation/18720446",
+      "properties": {
+        "@id": "relation/18720446",
+        "addr:city": "Salvador",
+        "addr:housenumber": "s/n",
+        "addr:postcode": "40110-060",
+        "addr:street": "Rua Augusto Viana",
+        "addr:suburb": "Canela",
+        "alt_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "amenity": "hospital",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;psychiatry;ophthalmology;orthopaedics;surgery;gynaecology;community;hepatology;otolaryngology",
+        "loc_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "nat_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "official_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "opening_hours": "Mo-Fr 07:00-19:00",
+        "phone": "+55 71 3646 3400",
+        "reg_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "short_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "type": "multipolygon",
+        "website": "https://www.ufba.br/",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5196811,
+          -12.9934682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "relation/18720557",
+      "properties": {
+        "@id": "relation/18720557",
+        "addr:city": "Salvador",
+        "addr:housenumber": "s/n",
+        "addr:postcode": "40110-060",
+        "addr:street": "Rua Augusto Viana",
+        "addr:suburb": "Canela",
+        "amenity": "clinic",
+        "building": "yes",
+        "emergency": "no",
+        "healthcare": "clinic",
+        "healthcare:speciality": "general;psychiatry;paediatrics;cardiothoracic_surgery;angiology;infectious_diseases;community;surgery;neurosurgery",
+        "name": "Hospital Universitário Prof. Edgard Santos, M.D. | Serviço Médico Universitário Prof. Rubens Brasil, M.D. | HUPES | EBSERH | UFBA ꎺ | SUS",
+        "nat_name": "Hospital Universitário Prof. Edgard Santos, M.D. | Serviço Médico Universitário Prof. Rubens Brasil, M.D. | HUPES | EBSERH | UFBA ꎺ | SUS",
+        "official_name": "Hospital Universitário Prof. Edgard Santos, M.D. | Serviço Médico Universitário Prof. Rubens Brasil, M.D. | HUPES | EBSERH | UFBA ꎺ | SUS",
+        "operator": "Sistema Único de Saúde",
+        "operator:short": "SUS",
+        "operator:type": "public",
+        "operator:wikidata": "Q7531056",
+        "type": "multipolygon",
+        "website": "https://www.ufba.br/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5202036,
+          -12.9933515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/234910282",
+      "properties": {
+        "@id": "way/234910282",
+        "addr:city": "Salvador",
+        "addr:housenumber": "s/n",
+        "addr:postcode": "40110-040",
+        "addr:street": "Rua Augusto Viana",
+        "addr:suburb": "Canela",
+        "amenity": "clinic",
+        "building": "yes",
+        "building:levels": "7",
+        "description": "O Hospitalar Universitário Professor Edgard Santos ou Hospital das Clínicas, é uma unidade hospitalar e ambulatorial de ensino, pública, de grande porte, referência em média e alta complexidade no estado e integrante do Sistema Único de Saúde (SUS).",
+        "emergency": "no",
+        "healthcare": "clinic",
+        "healthcare:speciality": "general;ophthalmology;orthopaedics;surgery;gynaecology;otolaryngology;psychiatry;neurology;cardiology",
+        "name": "Hospital Universitário Prof. Edgard Santos, M.D. | Serviço Médico Universitário Prof. Rubens Brasil, M.D. | HUPES | EBSERH | UFBA ꎺ | SUS",
+        "nat_name": "Hospital Universitário Prof. Edgard Santos, M.D. | Serviço Médico Universitário Prof. Rubens Brasil, M.D. | HUPES | EBSERH | UFBA ꎺ | SUS",
+        "official_name": "Hospital Universitário Prof. Edgard Santos, M.D. | Serviço Médico Universitário Prof. Rubens Brasil, M.D. | HUPES | EBSERH | UFBA ꎺ | SUS",
+        "opening_hours": "Mo-Fr 07:00-19:00",
+        "operator": "Sistema Único de Saúde",
+        "operator:short": "SUS",
+        "operator:type": "public",
+        "operator:wikidata": "Q7531056",
+        "website": "https://www.ufba.br/",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5202036,
+          -12.9933515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/276505846",
+      "properties": {
+        "@id": "way/276505846",
+        "addr:postcode": "41211-005",
+        "addr:street": "Avenida Edgard Santos",
+        "addr:suburb": "Narandiba",
+        "amenity": "hospital",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "healthcare:speciality": "psychiatry",
+        "name": "Hospital Juliano Moreira",
+        "official_name": "Hospital Psiquiátrico Juliano Moreira",
+        "phone": "+55 71 3103-3900",
+        "short_name": "HJM",
+        "website": "http://www.saude.ba.gov.br/hospital/hospital-psiquiatrico-juliano-moreira/",
+        "wikidata": "Q26257456",
+        "wikipedia": "pt:Hospital Juliano Moreira",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4495352,
+          -12.9531171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/379756481",
+      "properties": {
+        "@id": "way/379756481",
+        "addr:street": "Avenida Antônio Carlos Magalhães",
+        "addr:suburb": "Pituba",
+        "amenity": "clinic",
+        "building": "yes",
+        "building:levels": "2",
+        "healthcare": "clinic",
+        "name": "APAE - Núcleo de Diagnóstico e Terapia",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.460615,
+          -13.0000397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/411821053",
+      "properties": {
+        "@id": "way/411821053",
+        "addr:city": "Salvador",
+        "addr:housenumber": "240",
+        "addr:postcode": "40110-170",
+        "addr:street": "Rua Padre Feijó",
+        "addr:suburb": "Canela",
+        "amenity": "clinic",
+        "building": "yes",
+        "emergency": "no",
+        "healthcare": "clinic",
+        "healthcare:speciality": "psychiatry;ophthalmology;orthopaedics;cardiology;surgery;otolaryngology",
+        "name": "Ambulatório Prof. Francisco De Magalhães Neto, M.D. | AMN | HUPES |  EBSERH | FAMEB | UFBA ꎺ | SUS",
+        "nat_name": "Ambulatório Prof. Francisco De Magalhães Neto, M.D. | AMN | HUPES |  EBSERH | FAMEB | UFBA ꎺ | SUS",
+        "official_name": "Ambulatório Prof. Francisco De Magalhães Neto, M.D. | AMN | HUPES |  EBSERH | FAMEB | UFBA ꎺ | SUS",
+        "opening_hours": "Mo-Fr 07:00-18:00",
+        "operator": "Sistema Único de Saúde",
+        "operator:short": "SUS",
+        "operator:type": "public",
+        "operator:wikidata": "Q7531056",
+        "phone": "+55 71 3283-8380",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5188647,
+          -12.9941215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/547125016",
+      "properties": {
+        "@id": "way/547125016",
+        "addr:postcode": "40240-550",
+        "addr:street": "Avenida Laurindo Regis",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "CAPS II - Hospital Aristides Novis Saúde Mental",
+        "opening_hours": "Mo, We-Fr 08:00-17:00; Tu 13:00-17:00",
+        "phone": "+55 71 3202 1024",
+        "website": "https://saude.salvador.ba.gov.br",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4999989,
+          -12.9862489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1130633216",
+      "properties": {
+        "@id": "way/1130633216",
+        "addr:city": "Salvador",
+        "addr:postcode": "41750-130",
+        "addr:street": "Rua Pedro Silva Ribeiro",
+        "addr:suburb": "Jardim Armação",
+        "amenity": "clinic",
+        "branch": "ROSA GARCIA / JARDIM ARMAÇÃO",
+        "building": "yes",
+        "contact:instagram": "https://www.instagram.com/capsiii_jardimarmacao/",
+        "email": "caps.bocadorio@gmail.com",
+        "healthcare": "clinic",
+        "healthcare:speciality": "saúde_mental;mental_health",
+        "name": "CAPS III",
+        "operator": "Sistema Único de Saúde",
+        "operator:short": "SUS",
+        "operator:type": "public",
+        "operator:wikidata": "Q7531056",
+        "phone": "+55 71 3202-0832",
+        "website": "https://cetadobserva.ufba.br/pt-br/caps-iii-rosa-garcia-jardim-armacao",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4368226,
+          -12.9881872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1154906751",
+      "properties": {
+        "@id": "way/1154906751",
+        "addr:city": "Salvador",
+        "addr:housenumber": "s/n",
+        "addr:postcode": "40110-060",
+        "addr:street": "Rua Augusto Viana",
+        "addr:suburb": "Canela",
+        "alt_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "amenity": "hospital",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;psychiatry;ophthalmology;nephrology;angiology;endocrinology;gastroenterology;hepatology;urology;community",
+        "internet_access": "wlan",
+        "loc_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "nat_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "official_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "opening_hours": "Mo-Fr 07:00-19:00",
+        "operator": "Universidade Federal da Bahia",
+        "operator:type": "public",
+        "phone": "+55 71 3646 3400",
+        "reg_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "short_name": "Complexo Hospitalar Universitário Prof. Edgard Santos, M.D. | COMHUPES | HUPES, CPPHO, AMN, SMURB | UFBA | SUS",
+        "website": "https://www.ufba.br/",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5196811,
+          -12.9934682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1228946573",
+      "properties": {
+        "@id": "way/1228946573",
+        "addr:housenumber": "113",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "Clínica de Terapia Articular Roberto Dórea",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5207358,
+          -12.9964374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1284456290",
+      "properties": {
+        "@id": "way/1284456290",
+        "addr:city": "Salvador",
+        "addr:housenumber": "16",
+        "addr:postcode": "41820-500",
+        "addr:street": "Alameda das Algarobas",
+        "addr:suburb": "Caminho das Árvores",
+        "amenity": "doctors",
+        "building": "house",
+        "contact:instagram": "https://www.instagram.com/clinicaespacoavancar/",
+        "healthcare": "doctor",
+        "healthcare:speciality": "child_psychiatry",
+        "name": "Espaço Avançar",
+        "opening_hours": "Mo-Fr 08:00-18:00; Sa 08:00-12:00; Su,PH off",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4558461,
+          -12.9876958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1284464899",
+      "properties": {
+        "@id": "way/1284464899",
+        "addr:city": "Salvador",
+        "addr:housenumber": "45",
+        "addr:postcode": "41820-700",
+        "addr:street": "Rua Clarival do Prado Valladares",
+        "addr:suburb": "Caminho das Árvores",
+        "building": "house",
+        "contact:instagram": "@clinicaserdiverso",
+        "contact:whatsapp": "+557199905-6241",
+        "email": "psicologia.aba@serdiverso.com.br",
+        "healthcare": "psychotherapist",
+        "name": "Ser Diverso",
+        "opening_hours": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
+        "phone": "+55 71 3142-1000",
+        "website": "https://clinicaserdiverso.com.br/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4607181,
+          -12.9831585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1348009202",
+      "properties": {
+        "@id": "way/1348009202",
+        "addr:city": "Salvador",
+        "addr:housenumber": "2",
+        "addr:street": "Rua Itabuna",
+        "addr:suburb": "Rio Vermelho",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "healthcare:speciality": "psychiatry;child_psychiatry;neuropsychiatry;neurology;depth;humanistic",
+        "name": "Centro De Saúde Mental Dr. Oswaldo Camargo | CAPS Tipo II CSM Dr. Oswaldo Camargo | Salvador, BA | SUS",
+        "opening_hours": "Mo-Fr 08:00-16:00",
+        "phone": "+55 71 3611 5600",
+        "website": "http://www.saude.salvador.ba.gov.br/",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4918826,
+          -13.0078746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1549396437",
+      "properties": {
+        "@id": "way/1549396437",
+        "addr:city": "Salvador",
+        "addr:street": "Rua Marquês de Queluz",
+        "addr:suburb": "Pituaçu",
+        "building": "yes",
+        "healthcare": "hospice",
+        "healthcare:speciality": "psychiatry",
+        "name": "HOLISTE",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4153386,
+          -12.9714487
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1590426192",
+      "properties": {
+        "@id": "way/1590426192",
+        "addr:city": "Salvador",
+        "addr:housenumber": "2300",
+        "addr:street": "Rua da Alfazema",
+        "addr:suburb": "Caminho das Árvores",
+        "amenity": "clinic",
+        "building": "yes",
+        "contact:instagram": "https://www.instagram.com/cuidar_terapeutico",
+        "contact:whatsapp": "+557199331-6988",
+        "healthcare": "psychotherapist",
+        "healthcare:speciality": "behavior;autism;cognitive_behavorial",
+        "name": "Cuidar Terapêutico",
+        "phone": "+557199331-6988",
+        "website": "https://cuidarterapeutico.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4635569,
+          -12.985997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3689880997",
+      "properties": {
+        "@id": "node/3689880997",
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "Medicina Psicosomática e Psicologia Clínica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5178521,
+          -12.9960479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4013171865",
+      "properties": {
+        "@id": "node/4013171865",
+        "amenity": "clinic",
+        "check_date": "2026-02-23",
+        "healthcare": "clinic",
+        "name": "Clínica de Terapia da Dor"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5084286,
+          -13.0088028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4375675275",
+      "properties": {
+        "@id": "node/4375675275",
+        "healthcare": "psychotherapist",
+        "name": "Ativa Instituto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5295239,
+          -13.0085398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4401061893",
+      "properties": {
+        "@id": "node/4401061893",
+        "addr:housenumber": "43",
+        "addr:postcode": "41940-457",
+        "addr:street": "Rua Sol Nascente",
+        "amenity": "clinic",
+        "email": "psicanalise@outlook.com",
+        "healthcare": "clinic",
+        "healthcare:speciality": "psychology",
+        "name": "Clínica Vitraux: Psicologia, Psicanálise e Saúde Mental",
+        "name:pt": "Clínica Vitraux: Psicologia, Psicanálise e Saúde Mental",
+        "phone": "+55 71 99288-8388",
+        "website": "https://www.facebook.com/clinicadepsicanalise"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5023617,
+          -13.0024321
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5064240731",
+      "properties": {
+        "@id": "node/5064240731",
+        "addr:city": "Salvador",
+        "addr:housenumber": "2",
+        "addr:street": "Rua Itabuna",
+        "addr:suburb": "Rio Vermelho",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "healthcare:speciality": "psychiatry;neurology;child_psychiatry;neuropsychiatry;depth;humanistic",
+        "name": "CAPS II - Centro De Saúde Mental Dr. Oswaldo Camargo",
+        "opening_hours": "Mo-Fr 08:00-16:00",
+        "phone": "+55 71 3611 5600",
+        "website": "http://www.saude.salvador.ba.gov.br/",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4919114,
+          -13.0078621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5154074996",
+      "properties": {
+        "@id": "node/5154074996",
+        "addr:housenumber": "282",
+        "addr:street": "Rua Conselheiro Pedro Luiz",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Cois- Clínica de Fisioterapia e Estética",
+        "phone": "+557130138260"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4912172,
+          -13.0111033
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6553238985",
+      "properties": {
+        "@id": "node/6553238985",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "healthcare:speciality": "psychiatry;psychology",
+        "name": "CAPS Liberdade"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4880319,
+          -12.9574714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6746957306",
+      "properties": {
+        "@id": "node/6746957306",
+        "addr:street": "Odilon Santos",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Grupo de Estudos e Práticas em Psicologia",
+        "short_name": "GEPSI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4867898,
+          -13.0135746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7218335200",
+      "properties": {
+        "@id": "node/7218335200",
+        "addr:city": "Salvador",
+        "addr:housenumber": "17-18",
+        "addr:postcode": "41810-630",
+        "addr:street": "Rua General Antônio Sampaio",
+        "healthcare": "psychotherapist",
+        "healthcare:speciality": "psychotherapist;psychotherapy",
+        "name": "Hórus Corpo & Mente"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.45967,
+          -12.9989199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9820976524",
+      "properties": {
+        "@id": "node/9820976524",
+        "amenity": "clinic",
+        "check_date": "2022-06-15",
+        "healthcare": "clinic",
+        "name": "Vila de Gaia Terapias"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4576654,
+          -12.9997417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12467249104",
+      "properties": {
+        "@id": "node/12467249104",
+        "addr:city": "Salvador",
+        "addr:housenumber": "500",
+        "addr:postcode": "40050-410",
+        "addr:street": "Praça Conselheiro Almeida Couto",
+        "addr:suburb": "Nazaré",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;emergency;cardiology;angiology;gastroenterology;otolaryngology;endocrinology;oncology;nephrology;neurology;cardiothoracic_surgery;surgery;orthopaedics;urology;neurosurgery;neuropsychiatry;allergology;infectious_diseases;anaesthetics;ophthalmology",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "mobile": "+55 71 98188 3380",
+        "name": "Hospital Santa Izabel | HSI | Santa Casa De Misericórdia Da Bahia",
+        "opening_hours": "24/7",
+        "phone": "+55 71 2203 8444",
+        "website": "https://www.hospitalsantaizabel.org.br/",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5028644,
+          -12.9714123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12467406644",
+      "properties": {
+        "@id": "node/12467406644",
+        "addr:city": "Salvador",
+        "addr:housenumber": "500",
+        "addr:postcode": "40045-050",
+        "addr:street": "Rua José Saramago",
+        "addr:suburb": "Nazaré",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "healthcare:speciality": "general;otolaryngology;dermatology;proctology;endocrinology;neurology;cardiology;cardiothoracic_surgery;infectious_diseases;urology;neuropsychiatry;ophthalmology;hepatology;oncology;allergology;rheumatology;nephrology;paediatrics",
+        "mobile": "+55 71 98188 3380",
+        "name": "Estacionamento | P2 | Centro Médico Prof. Dr. Celso Figuerôa | CMCF | Hospital Santa Izabel | HSI",
+        "opening_hours": "Mo-Fr 06:00-19:00",
+        "phone": "+55 71 2203 8444",
+        "website": "https://www.hospitalsantaizabel.org.br/",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5039538,
+          -12.9721729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13592867045",
+      "properties": {
+        "@id": "node/13592867045",
+        "addr:housenumber": "40",
+        "healthcare": "psychotherapist",
+        "name": "Apice Assistençia Integral En Saude Mental"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.5087921,
+          -13.0102033
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13726142637",
+      "properties": {
+        "@id": "node/13726142637",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Psicologia Clínica e Esportiva"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4126441,
+          -12.9400919
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13854599101",
+      "properties": {
+        "@id": "node/13854599101",
+        "addr:housenumber": "811",
+        "addr:street": "Avenida Antônio Carlos Magalhães",
+        "healthcare": "psychotherapist",
+        "internet_access": "wlan",
+        "name": "Clínica de Psicologia e Desenvolvimento Humano Ato",
+        "opening_hours": "Mo-Fr 08:00-20:00",
+        "phone": "+55 71 999615029"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4659205,
+          -12.9972659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14051298339",
+      "properties": {
+        "@id": "node/14051298339",
+        "healthcare": "psychotherapist",
+        "name": "Espaço Believe",
+        "website": "https://espacobelieve.com.br/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4601672,
+          -12.979552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14150090885",
+      "properties": {
+        "@id": "node/14150090885",
+        "healthcare": "psychotherapist",
+        "name": "Supera",
+        "phone": "+557199997-3432;+55713236-9294"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -38.4300829,
+          -12.9695933
+        ]
+      }
+    }
+  ]
+}
