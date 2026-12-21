@@ -226,6 +226,16 @@ h1, h2, h3, .highlight-serif {
     color: #FFF;
 }
 
+.role-pill.status-recusado {
+    background: #B83B3B;
+    color: #FFFFFF;
+}
+
+.role-pill.status-confirmado {
+    background: #1B4332;
+    color: #FFFFFF;
+}
+
 .view-section {
     padding-top: 72px;
 }
@@ -1081,14 +1091,40 @@ form input, form select, form textarea {
     box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
 
+@media (max-width: 1024px) {
+    .topbar-nav {
+        display: none;
+    }
+
+    .auth-buttons {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .auth-buttons .btn {
+            white-space: nowrap;
+        }
+}
+
 @media (max-width: 768px) {
     .topbar {
-        padding: 0 12px;
-        gap: 6px;
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 64px;
+        padding: 10px 14px;
+        gap: 8px;
     }
 
     .topbar-left, .topbar-right {
         gap: 8px;
+    }
+
+    .topbar-right {
+        margin-left: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
     }
 
     .topbar-nav {
@@ -1110,6 +1146,19 @@ form input, form select, form textarea {
     .brand-ssa {
         padding: 1px 5px;
     }
+
+    .auth-buttons {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .auth-buttons .btn {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
 
     #themeLabel,
     #userNameDisplay,

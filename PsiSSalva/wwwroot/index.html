@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/x-icon" href="img/logo.png">
+    <link rel="icon" type="image/x-icon" href="img/logofavicon.png">
 </head>
 <body>
 
@@ -138,15 +138,15 @@
                     <button id="tabCadastro" class="auth-tab" onclick="alternarAbaAuth('cadastro')">Criar Conta</button>
                 </div>
 
-                <form id="formLogin" onsubmit="realizarLogin(event)">
+                <form id="formLogin" autocomplete="on" onsubmit="realizarLogin(event)">
                     <h2>Bem-vindo(a) de volta</h2>
                     <p class="auth-desc">Acesse sua conta para explorar consultórios, agendar ou gerenciar anúncios.</p>
 
                     <label>E-mail</label>
-                    <input type="email" id="loginEmail" required placeholder="seu@email.com" />
+                    <input type="email" id="loginEmail" autocomplete="email" required placeholder="seu@email.com" />
 
                     <label>Senha</label>
-                    <input type="password" id="loginSenha" required placeholder="••••••" />
+                    <input type="password" id="loginSenha" autocomplete="current-password" required placeholder="••••••" />
 
                     <button type="submit" class="btn btn-primary btn-block">Entrar na plataforma</button>
 
