@@ -143,12 +143,26 @@ async function realizarCadastro(e) {
     }
 }
 
+function alternarVisibilidadeSenha(inputId) {
+    const input = document.getElementById(inputId);
+    const icon = input.nextElementSibling.querySelector('i');
+
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+    }
+}
+
 function sairDoSistema() {
     localStorage.removeItem('nossa_token');
     usuarioAtual = null;
     toggleSidebar(false);
 
-    // Limpa os campos de login e cadastro
     const formLogin = document.getElementById('formLogin');
     if (formLogin) formLogin.reset();
 
@@ -160,7 +174,6 @@ function sairDoSistema() {
     if (emailInput) emailInput.value = '';
     if (senhaInput) senhaInput.value = '';
 
-    // Já reseta a aba interna para o Catálogo Principal
     trocarPainel('panelCatalogo');
 
     document.getElementById('guestActions').classList.remove('hidden');
@@ -215,7 +228,6 @@ async function entrarNoDashboard() {
     document.getElementById('menuNotifAdmin').classList.toggle('hidden', !isAdmin);
     document.getElementById('menuAdmin').classList.toggle('hidden', !isAdmin);
 
-    // FORÇA voltar para o Catálogo Principal e fecha a sidebar
     trocarPainel('panelCatalogo');
     toggleSidebar(false);
 
@@ -264,7 +276,7 @@ async function carregarProfissionais() {
 
 function renderizarLandingCards(lista) {
     const grid = document.getElementById('landingCardsGrid');
-    grid.innerHTML = lista.slice(0, 6).map(p => {
+    grid.innerHTML = lista.slice(0, 8).map(p => {
         const iniciais = p.nome.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
         return `
             <article class="landing-pro-card">
