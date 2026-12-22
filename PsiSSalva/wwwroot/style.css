@@ -226,6 +226,16 @@ h1, h2, h3, .highlight-serif {
     color: #FFF;
 }
 
+.role-pill.status-recusado {
+    background: #B83B3B;
+    color: #FFFFFF;
+}
+
+.role-pill.status-confirmado {
+    background: #1B4332;
+    color: #FFFFFF;
+}
+
 .view-section {
     padding-top: 72px;
 }

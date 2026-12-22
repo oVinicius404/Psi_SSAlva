@@ -147,6 +147,22 @@ function sairDoSistema() {
     localStorage.removeItem('nossa_token');
     usuarioAtual = null;
     toggleSidebar(false);
+
+    // Limpa os campos de login e cadastro
+    const formLogin = document.getElementById('formLogin');
+    if (formLogin) formLogin.reset();
+
+    const formCadastro = document.getElementById('formCadastro');
+    if (formCadastro) formCadastro.reset();
+
+    const emailInput = document.getElementById('loginEmail');
+    const senhaInput = document.getElementById('loginSenha');
+    if (emailInput) emailInput.value = '';
+    if (senhaInput) senhaInput.value = '';
+
+    // Já reseta a aba interna para o Catálogo Principal
+    trocarPainel('panelCatalogo');
+
     document.getElementById('guestActions').classList.remove('hidden');
     document.getElementById('userBadge').classList.add('hidden');
     irParaInicio();
@@ -198,6 +214,10 @@ async function entrarNoDashboard() {
     document.getElementById('menuNotifProf').classList.toggle('hidden', !isProf);
     document.getElementById('menuNotifAdmin').classList.toggle('hidden', !isAdmin);
     document.getElementById('menuAdmin').classList.toggle('hidden', !isAdmin);
+
+    // FORÇA voltar para o Catálogo Principal e fecha a sidebar
+    trocarPainel('panelCatalogo');
+    toggleSidebar(false);
 
     await carregarProfissionais();
     inicializarMapaSalvador();
@@ -662,18 +682,27 @@ async function carregarAgendamentos() {
         return;
     }
 
-    box.innerHTML = lista.map(a => `
+    box.innerHTML = lista.map(a => {
+        const statusClass = a.status === 'Recusado'
+            ? 'status-recusado'
+            : (a.status === 'Confirmado' ? 'status-confirmado' : '');
+
+        return `
         <div class="list-row-card">
             <div>
-                <strong>${a.profissional || usuarioAtual.nome}</strong> • <span class="role-pill">${a.status}</span>
+                <strong>${a.profissional || usuarioAtual.nome}</strong> • <span class="role-pill ${statusClass}">${a.status}</span>
                 <div class="ad-sub">Paciente: ${a.cliente || usuarioAtual.nome} | Data: ${new Date(a.dataHora).toLocaleString('pt-BR')}</div>
                 <div class="ad-sub">${a.modalidade} • ${a.tipoSessao} • R$ ${a.valor}</div>
             </div>
-            ${usuarioAtual.role !== 'Cliente' && a.status !== 'Confirmado' ? `
-                <button class="btn btn-primary" onclick="confirmarStatusAgendamento(${a.id})">Confirmar</button>
+            ${usuarioAtual.role !== 'Cliente' && a.status === 'Pendente' ? `
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-primary" onclick="confirmarStatusAgendamento(${a.id})">Confirmar</button>
+                    <button class="btn btn-danger" onclick="recusarStatusAgendamento(${a.id})">Recusar</button>
+                </div>
             ` : ''}
         </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 async function confirmarStatusAgendamento(id) {
@@ -703,11 +732,16 @@ async function carregarNotificacoesProfissional() {
         return;
     }
 
-    box.innerHTML = lista.map(a => `
+    box.innerHTML = lista.map(a => {
+        const statusClass = a.status === 'Recusado'
+            ? 'status-recusado'
+            : (a.status === 'Confirmado' ? 'status-confirmado' : '');
+
+        return `
         <div class="list-row-card" style="flex-direction:column; align-items:flex-start;">
             <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <strong><i class="bi bi-bell-fill"></i> Novo agendamento de ${a.cliente || 'Cliente'}</strong>
-                <span class="role-pill">${a.status}</span>
+                <span class="role-pill ${statusClass}">${a.status}</span>
             </div>
             ${a.telefoneCliente ? `<div class="ad-sub"><strong>WhatsApp do Cliente:</strong> ${a.telefoneCliente}</div>` : ''}
             <div class="ad-sub">
@@ -717,13 +751,61 @@ async function carregarNotificacoesProfissional() {
                 <strong>Valor:</strong> R$ ${a.valor}
             </div>
             ${a.observacoes ? `<div class="ad-sub"><strong>Obs.:</strong> ${a.observacoes}</div>` : ''}
-            ${a.status !== 'Confirmado' ? `
-                <button class="btn btn-primary" style="margin-top:6px;" onclick="confirmarStatusAgendamento(${a.id}); carregarNotificacoesProfissional();">
-                    Confirmar Agendamento
-                </button>
+            ${a.status === 'Pendente' ? `
+                <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                    <button class="btn btn-primary" onclick="confirmarStatusAgendamento(${a.id});">
+                        Confirmar Agendamento
+                    </button>
+                    <button class="btn btn-danger" onclick="recusarStatusAgendamento(${a.id});">
+                        Recusar Agendamento
+                    </button>
+                </div>
             ` : ''}
         </div>
-    `).join('');
+        `;
+    }).join('');
+}
+
+function recusarStatusAgendamento(id) {
+    const conteudo = document.getElementById('modalConteudo');
+    conteudo.innerHTML = `
+        <div style="text-align:center; padding: 10px 6px;">
+            <div style="font-size: 2.5rem; color: #B83B3B; margin-bottom: 10px;">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <h2 style="margin-bottom: 8px;">Recusar agendamento?</h2>
+            <p class="auth-desc" style="margin-bottom: 20px;">
+                Tem certeza que deseja recusar este agendamento? O cliente verá o status como <strong>Recusado</strong>.
+            </p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" onclick="fecharModalDetalhes()">Cancelar</button>
+                <button type="button" class="btn btn-danger" onclick="confirmarRecusaAgendamento(${id})">Sim, recusar</button>
+            </div>
+        </div>
+    `;
+    document.getElementById('modalDetalhes').classList.remove('hidden');
+}
+
+async function confirmarRecusaAgendamento(id) {
+    fecharModalDetalhes();
+
+    const token = localStorage.getItem('nossa_token');
+    const resp = await fetch(`${API_URL}/Agendamentos/${id}/status`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify('Recusado')
+    });
+
+    if (resp.ok) {
+        mostrarToast('Agendamento recusado.');
+        await carregarNotificacoesProfissional();
+        await carregarAgendamentos();
+    } else {
+        mostrarToast('Erro ao recusar agendamento.');
+    }
 }
 
 async function carregarNotificacoesAdmin() {
