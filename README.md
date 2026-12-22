@@ -51,3 +51,18 @@ POST /api/agendamentos: Permite que um cliente solicite um novo agendamento com 
 GET /api/agendamentos/meus: Retorna os agendamentos vinculados ao usuário autenticado (seja como cliente ou como profissional).
 
 PATCH /api/agendamentos/{id}/status: Atualiza o status de um agendamento existente (Confirmado ou Recusado).
+
+5. Instalações NuGet
+Swagger:
+Swashbuckle.AspNetCore
+- Versão 7.0.0
+
+Entity:
+Pomelo.EntityFrameworkCore.MySql
+Microsoft.EntityFrameworkCore.Tools
+Microsoft.EntityFrameworkCore.Design
+- Versão 9.0.0
+
+Auth:
+Microsoft.AspNetCore.Authentication.JwtBearer
+- Versão 10.0.0
