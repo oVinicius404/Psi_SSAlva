@@ -228,6 +228,39 @@ h1, h2, h3, .highlight-serif {
     color: #FFF;
 }
 
+.btn-logout-top {
+    background: transparent;
+    border: 1.5px solid #B83B3B;
+    color: #B83B3B;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+    .btn-logout-top:hover {
+        background: #B83B3B;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+    }
+
+[data-theme="dark"] .btn-logout-top {
+    border-color: #E06C6C;
+    color: #E06C6C;
+}
+
+    [data-theme="dark"] .btn-logout-top:hover {
+        background: #B83B3B;
+        border-color: #B83B3B;
+        color: #FFFFFF;
+    }
+
 .role-pill.status-recusado {
     background: #B83B3B;
     color: #FFFFFF;
@@ -1241,11 +1274,13 @@ form input, form select, form textarea {
 
     #themeLabel,
     #userNameDisplay,
-    #userRolePill {
+    #userRolePill,
+    .logout-text {
         display: none;
     }
 
-    .theme-btn {
+    .theme-btn,
+    .btn-logout-top {
         width: 36px;
         height: 36px;
         padding: 0;

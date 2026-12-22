@@ -498,14 +498,24 @@ async function confirmarAgendamento(e, profissionalId) {
         body: JSON.stringify(payload)
     });
 
-    const data = await resp.json();
+    const texto = await resp.text();
+    let data = {};
+    if (texto) {
+        try {
+            data = JSON.parse(texto);
+        } catch {
+            data = { erro: texto };
+        }
+    }
+
     if (!resp.ok) {
-        mostrarToast(data.erro || 'Apenas contas de Cliente ou Admin podem agendar.');
+        mostrarToast(data.erro || `Erro ${resp.status}: não foi possível agendar.`);
         return;
     }
 
     fecharModalDetalhes();
-    mostrarToast('Agendamento solicitado com sucesso!');
+    carregarAgendamentos();
+    mostrarToast(data.mensagem || 'Agendamento solicitado com sucesso!');
 }
 
 function inicializarMapaPicker(latInicial = -12.9777, lngInicial = -38.4550) {
@@ -706,20 +716,14 @@ async function carregarAgendamentos() {
                 <div class="ad-sub">Paciente: ${a.cliente || usuarioAtual.nome} | Data: ${new Date(a.dataHora).toLocaleString('pt-BR')}</div>
                 <div class="ad-sub">${a.modalidade} • ${a.tipoSessao} • R$ ${a.valor}</div>
             </div>
-            ${usuarioAtual.role !== 'Cliente' && a.status === 'Pendente' ? `
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button class="btn btn-primary" onclick="confirmarStatusAgendamento(${a.id})">Confirmar</button>
-                    <button class="btn btn-danger" onclick="recusarStatusAgendamento(${a.id})">Recusar</button>
-                </div>
-            ` : ''}
         </div>
         `;
     }).join('');
-}
+}   
 
 async function confirmarStatusAgendamento(id) {
     const token = localStorage.getItem('nossa_token');
-    await fetch(`${API_URL}/Agendamentos/${id}/status`, {
+    const resp = await fetch(`${API_URL}/Agendamentos/${id}/status`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
@@ -727,13 +731,16 @@ async function confirmarStatusAgendamento(id) {
         },
         body: JSON.stringify('Confirmado')
     });
-    carregarAgendamentos();
-    mostrarToast('Agendamento confirmado!');
+    if (resp.ok) {
+        carregarAgendamentos();
+        carregarNotificacoesProfissional();
+        mostrarToast('Agendamento confirmado!');
+    }
 }
 
 async function carregarNotificacoesProfissional() {
     const token = localStorage.getItem('nossa_token');
-    const resp = await fetch(`${API_URL}/Agendamentos/meus`, {
+    const resp = await fetch(`${API_URL}/Agendamentos/recebidos`, {
         headers: { 'Authorization': `Bearer ${token}` }
     });
     const lista = await resp.json();

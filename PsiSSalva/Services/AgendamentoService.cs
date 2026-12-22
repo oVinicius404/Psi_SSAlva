@@ -20,6 +20,9 @@ namespace PsiSSalva.Services
             var prof = await _profRepo.ObterPorIdAsync(dto.ProfissionalId);
             if (prof == null) return (false, "Profissional não encontrado.");
 
+            if (prof.UsuarioId == clienteId)
+                return (false, "Você não pode agendar uma consulta com o próprio consultório.");
+
             if (dto.TipoSessao == "Casal" && !prof.TerapiaCasal)
                 return (false, "Este profissional não atende terapia de casal.");
 
@@ -43,13 +46,30 @@ namespace PsiSSalva.Services
             IEnumerable<Agendamento> lista;
             if (role == "Admin")
                 lista = await _agendamentoRepo.ListarTodosAsync();
-            else if (role == "Profissional")
-            {
-                var perfil = await _profRepo.ObterPorUsuarioIdAsync(usuarioId);
-                lista = perfil == null ? Enumerable.Empty<Agendamento>() : await _agendamentoRepo.ListarPorProfissionalAsync(perfil.Id);
-            }
             else
                 lista = await _agendamentoRepo.ListarPorClienteAsync(usuarioId);
+
+            return lista.Select(a => new
+            {
+                a.Id,
+                a.DataHora,
+                a.Modalidade,
+                a.TipoSessao,
+                a.Status,
+                a.Observacoes,
+                Cliente = a.Cliente?.Nome,
+                Profissional = a.Profissional?.Usuario?.Nome,
+                Valor = a.Profissional?.ValorSessao,
+                TelefoneCliente = a.Cliente?.Telefone
+            });
+        }
+
+        public async Task<IEnumerable<object>> ListarRecebidosProfissionalAsync(int usuarioId)
+        {
+            var perfil = await _profRepo.ObterPorUsuarioIdAsync(usuarioId);
+            if (perfil == null) return Enumerable.Empty<object>();
+
+            var lista = await _agendamentoRepo.ListarPorProfissionalAsync(perfil.Id);
 
             return lista.Select(a => new
             {
@@ -71,7 +91,7 @@ namespace PsiSSalva.Services
             var agendamento = await _agendamentoRepo.ObterPorIdAsync(agendamentoId);
             if (agendamento == null) return false;
 
-            if (role != "Admin" && agendamento.ClienteId != usuarioId && agendamento.Profissional?.UsuarioId != usuarioId)
+            if (role != "Admin" && agendamento.Profissional?.UsuarioId != usuarioId)
                 return false;
 
             agendamento.Status = novoStatus;

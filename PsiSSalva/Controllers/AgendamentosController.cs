@@ -18,7 +18,7 @@ namespace PsiSSalva.Controllers
             _agendamentoService = agendamentoService;
         }
 
-        [Authorize(Roles = "Cliente,Admin")]
+        [Authorize(Roles = "Cliente,Profissional,Admin")]
         [HttpPost]
         public async Task<IActionResult> Agendar([FromBody] AgendamentoDTO dto)
         {
@@ -34,6 +34,14 @@ namespace PsiSSalva.Controllers
             var usuarioId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var role = User.FindFirstValue(ClaimTypes.Role)!;
             return Ok(await _agendamentoService.ListarMeusAgendamentosAsync(usuarioId, role));
+        }
+
+        [Authorize(Roles = "Profissional,Admin")]
+        [HttpGet("recebidos")]
+        public async Task<IActionResult> AgendamentosRecebidos()
+        {
+            var usuarioId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            return Ok(await _agendamentoService.ListarRecebidosProfissionalAsync(usuarioId));
         }
 
         [HttpPatch("{id}/status")]

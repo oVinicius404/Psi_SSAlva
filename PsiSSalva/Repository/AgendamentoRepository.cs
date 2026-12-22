@@ -14,11 +14,11 @@ namespace PsiSSalva.Repository
             await _context.Agendamentos.Include(a => a.Cliente).Include(a => a.Profissional).ThenInclude(p => p!.Usuario).ToListAsync();
 
         public async Task<IEnumerable<Agendamento>> ListarPorClienteAsync(int clienteId) =>
-            await _context.Agendamentos.Include(a => a.Profissional).ThenInclude(p => p!.Usuario)
+            await _context.Agendamentos.Include(a => a.Cliente).Include(a => a.Profissional).ThenInclude(p => p!.Usuario)
                 .Where(a => a.ClienteId == clienteId).ToListAsync();
 
         public async Task<IEnumerable<Agendamento>> ListarPorProfissionalAsync(int profissionalId) =>
-            await _context.Agendamentos.Include(a => a.Cliente)
+            await _context.Agendamentos.Include(a => a.Cliente).Include(a => a.Profissional).ThenInclude(p => p!.Usuario)
                 .Where(a => a.ProfissionalId == profissionalId).ToListAsync();
 
         public async Task<Agendamento?> ObterPorIdAsync(int id) =>
